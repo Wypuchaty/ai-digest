@@ -1,0 +1,146 @@
+[
+  {
+    "id": "huggingface_blog",
+    "name": "Hugging Face Blog",
+    "role": "PRIMARY",
+    "language": "en",
+    "rss_url": "https://huggingface.co/blog/feed.xml",
+    "fallback_note": "Oficjalny blog open-weights i narzędzi"
+  },
+  {
+    "id": "deepmind_blog",
+    "name": "Google DeepMind Blog",
+    "role": "PRIMARY",
+    "language": "en",
+    "rss_url": "https://deepmind.google/blog/rss.xml",
+    "fallback_note": "Oficjalny blog badawczy DeepMind"
+  },
+  {
+    "id": "google_developers_blog",
+    "name": "Google Developers Blog",
+    "role": "PRIMARY",
+    "language": "en",
+    "rss_url": "https://developers.googleblog.com/rss/",
+    "fallback_note": "Narzędzia, SDK i wdrożenia AI od Google (kanał RSS bez pola daty publikacji — do uwzględnienia w fetcherze)"
+  },
+  {
+    "id": "openai_news",
+    "name": "OpenAI News",
+    "role": "PRIMARY",
+    "language": "en",
+    "rss_url": "https://openai.com/news/rss.xml",
+    "fallback_note": "Oficjalne ogłoszenia i zmiany API"
+  },
+  {
+    "id": "anthropic_engineering",
+    "name": "Anthropic Engineering",
+    "role": "PRIMARY",
+    "language": "en",
+    "rss_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/refs/heads/main/feeds/feed_anthropic_engineering.xml",
+    "fallback_note": "Mirror społecznościowy bloga inżynierskiego Anthropic"
+  },
+  {
+    "id": "github_ai",
+    "name": "GitHub Blog — AI & ML",
+    "role": "PRIMARY",
+    "language": "en",
+    "rss_url": "https://github.blog/ai-and-ml/feed/",
+    "fallback_note": "Oficjalny blog narzędzi dev AI"
+  },
+  {
+    "id": "simon_willison",
+    "name": "Simon Willison's Weblog",
+    "role": "INDEPENDENT",
+    "language": "en",
+    "rss_url": "https://simonwillison.net/atom/everything/",
+    "fallback_note": "Złoty standard praktycznej inżynierii LLM"
+  },
+  {
+    "id": "interconnects",
+    "name": "Interconnects (Nathan Lambert)",
+    "role": "INDEPENDENT",
+    "language": "en",
+    "rss_url": "https://www.interconnects.ai/feed",
+    "fallback_note": "Open-weights, post-training i RLHF"
+  },
+  {
+    "id": "ahead_of_ai",
+    "name": "Ahead of AI (Sebastian Raschka)",
+    "role": "INDEPENDENT",
+    "language": "en",
+    "rss_url": "https://magazine.sebastianraschka.com/feed",
+    "fallback_note": "Praktyczne analizy architektur i badań"
+  },
+  {
+    "id": "latent_space",
+    "name": "Latent Space",
+    "role": "INDEPENDENT",
+    "language": "en",
+    "rss_url": "https://www.latent.space/feed",
+    "fallback_note": "Inżynieria aplikacji AI, agenty i evals"
+  },
+  {
+    "id": "eugene_yan",
+    "name": "Eugene Yan",
+    "role": "INDEPENDENT",
+    "language": "en",
+    "rss_url": "https://eugeneyan.com/rss.xml",
+    "fallback_note": "Systemy ML/LLM w produkcji"
+  },
+  {
+    "id": "rewolucjaai_pl",
+    "name": "Rewolucja AI (PL)",
+    "role": "INDEPENDENT",
+    "language": "pl",
+    "rss_url": "https://rewolucjaai.com/feed/",
+    "fallback_note": "Polski blog o AI, bezpieczeństwie i wpływie społecznym (Marcin Sawicki)"
+  },
+  {
+    "id": "justgeek_it_ai_pl",
+    "name": "Just Geek IT — AI (PL)",
+    "role": "INDEPENDENT",
+    "language": "pl",
+    "rss_url": "https://geek.justjoin.it/category/ai/feed/",
+    "fallback_note": "Polski portal techniczny dla programistów — sekcja AI"
+  },
+  {
+    "id": "ai_snake_oil",
+    "name": "AI Snake Oil",
+    "role": "SKEPTIC",
+    "language": "en",
+    "rss_url": "https://www.aisnakeoil.com/feed",
+    "fallback_note": "Krytyczna weryfikacja obietnic AI na danych"
+  },
+  {
+    "id": "mit_tech_review_ai",
+    "name": "MIT Technology Review — AI",
+    "role": "SKEPTIC",
+    "language": "en",
+    "rss_url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+    "fallback_note": "Rzetelne dziennikarstwo technologiczne"
+  },
+  {
+    "id": "ars_technica_ai",
+    "name": "Ars Technica — AI",
+    "role": "SKEPTIC",
+    "language": "en",
+    "rss_url": "https://arstechnica.com/ai/feed/",
+    "fallback_note": "Krytyczne, techniczne dziennikarstwo o AI"
+  },
+  {
+    "id": "ieee_spectrum_ai",
+    "name": "IEEE Spectrum — AI",
+    "role": "SKEPTIC",
+    "language": "en",
+    "rss_url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+    "fallback_note": "Inżynierska, sceptyczna analiza zastosowań AI"
+  },
+  {
+    "id": "the_register_ai",
+    "name": "The Register — AI & ML",
+    "role": "SKEPTIC",
+    "language": "en",
+    "rss_url": "https://www.theregister.com/software/ai_ml/headlines.atom",
+    "fallback_note": "Zdrowy techniczny sceptycyzm"
+  }
+]
