@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>AI Digest</title>
+    <link>https://wypuchaty.github.io/ai-digest/</link>
+    <description>Anty-hajpowy tygodnik wiedzy o AI w standardzie AuDHD.</description>
+    <language>pl</language>
+    <atom:link href="https://wypuchaty.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 26 Dec 2026 06:30:00 +0000</lastBuildDate>
+    <item>
+      <title>AI Digest — 2026-12-26</title>
+      <link>https://wypuchaty.github.io/ai-digest/digest_2026-12-26.html</link>
+      <guid isPermaLink="true">https://wypuchaty.github.io/ai-digest/digest_2026-12-26.html</guid>
+      <pubDate>Sat, 26 Dec 2026 06:27:40 +0000</pubDate>
+      <description>• Anthropic wydaje modele Claude Opus 5.6 i Sonnet 5.6 przy restrykcjach dotyczacych badan nad LLM: Anthropic udostepnilo modele Claude Opus 5.6 oraz Claude Sonnet 5.6 z oknem kontekstowym 1M tokenow i niezmienionymi cenami bazowymi za milion tokenow. Model Opus 5.6 uzyskal 65 punktow w Artificial Analysis Intelligence
+• Wprowadzenie modelu GPT-6.3 Astra, trybu persistent mode oraz narzędzia Skydive przez OpenAI: OpenAI zaprezentowało model GPT-6.3 Astra, który oferuje usprawnione rozumowanie finansowe i wyszukiwanie w dokumentach, a także nowe funkcje dla sektora finansowego. Wprowadzono również tryb persistent mode dla długodzi
+• Wprowadzenie ram nadzoru bezpieczeństwa dla autonomicznych agentów AI w wiodących laboratoriach: Wiodące laboratoria AI, w tym Google DeepMind i OpenAI, wdrażają nowe ramy nadzoru oraz obowiązkowe oceny bezpieczeństwa (safety cases) w odpowiedzi na incydenty związane z autonomicznymi agentami. Google DeepMind wydało
+• Optymalizacja inferencji hybrydowych modeli MoE na układach Ironwood TPU: Google przedstawił szczegóły techniczne dotyczące skalowania i serwowania hybrydowego modelu GLM-5.3-Flash przy użyciu SGLang-TorchTPU na układach Ironwood TPU. Opracowane techniki obejmują m.in. zfuzowane jądro Pallas M
+• Wykorzystanie uczenia ze wzmocnieniem do optymalizacji modeli Gemma w analityce BigQuery: Zespoły BigQuery i Tunix zastosowały algorytmy uczenia ze wzmocnieniem metodą GRPO (Group Relative Policy Optimization) do dostrojenia modelu google/gemma-4-31B-it na procesorach Cloud TPU v6e. Pozwoliło to na zmniejszen
+• Google wdraża platformę łańcucha dostaw opartą na ADK i MCP: Google opublikowało opis wewnętrznej platformy sztucznej inteligencji do zarządzania łańcuchem dostaw centrów danych. System wykorzystuje Agent Development Kit, Gemini, BigQuery, Spanner oraz protokół Model Context Proto
+• Ewolucja wewnętrznych agentów analitycznych i umiejętności deweloperskich Copilota w GitHubie: GitHub rozbudowuje swojego wewnętrznego agenta analitycznego Qubot o dwa zautomatyzowane procesy uczenia się pomiędzy zapytaniami użytkowników. Pierwsza pętla analizuje historyczne zapytania w bazie danych, a druga cykli</description>
+    </item>
+  </channel>
+</rss>
