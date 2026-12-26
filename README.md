@@ -43,4 +43,4 @@ Skopiuj `.env.example` do `.env` i uzupełnij `GEMINI_API_KEY`.
 3. Przejdź do **Actions → AI Digest Weekly → Run workflow** i uruchom pierwsze wydanie ręcznie (utworzy gałąź `gh-pages`; opcjonalnie możesz nadpisać okno czasowe `hours`, domyślnie `168`).
 4. W **Settings → Pages** ustaw źródło jako **Deploy from a branch**, gałąź `gh-pages`, katalog `/ (root)`.
 
-Po konfiguracji workflow uruchamia się automatycznie w każdy poniedziałek o **06:00 CET** (07:00 CEST w czasie letnim), z oknem `168h` (7 dni), i dopisuje nowe wydanie do archiwum na `gh-pages`.
+Po konfiguracji workflow uruchamia się automatycznie w każdą niedzielę o **06:00 CET** (07:00 CEST w czasie letnim), z oknem `168h` (7 dni), i dopisuje nowe wydanie do archiwum na `gh-pages`.
