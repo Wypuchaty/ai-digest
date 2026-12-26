@@ -5,7 +5,7 @@
 - **Faza 1 — Modele danych, Fetcher i Walidator anty-hajpowy:** `[x]` `src/models.py`, `src/fetcher.py`, `src/validator.py` + testy `pytest` (`9 passed`).
 - **Faza 2 — Dwuetapowy lejek LLM:** `[x]` `src/llm_pipeline.py` (prompty anty-plotkowe, `evidence_tier`, `reality_check`, okno 168h, `build_dry_run_summary`) + testy `pytest` (`14 passed`).
 - **Faza 3 — Renderer HTML AuDHD i CLI:** `[x]` `src/renderer.py`, `templates/*` (4 motywy, badge’e `Wydane`/`Zapowiedź`/`Analiza`, etykieta `Tylko komunikat producenta`, blok `Reality check` i `W praktyce`, archiwum Time Travel, `feed.xml`, newsletter HTML i PWA), `run.py` + testy `pytest` (`27 passed`).
-- **Faza 4 — Automatyzacja (opcjonalnie po 1–2 lokalnych wydaniach):** `[ ]` `.github/workflows/ai-digest.yml` (cron tygodniowy) + GitHub Pages.
+- **Faza 4 — Automatyzacja:** `[x]` `.github/workflows/ai-digest.yml` (cron tygodniowy + `workflow_dispatch`) + instrukcja wdrożenia na GitHub Pages w `README.md`.
 
 ## Decyzje projektowe
 1. **Rytm wydań:** 1× w tygodniu (okno `168h` / 7 dni) + możliwość ręcznego uruchomienia z dowolnym `--hours`.
