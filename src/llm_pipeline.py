@@ -40,6 +40,12 @@ STAGE1_SNIPPET_CHARS = 400
 STAGE2_MAX_ARTICLE_CHARS = 6000
 _PLACEHOLDER_API_KEY = "your_gemini_api_key_here"
 _DIGEST_JSON_RE = re.compile(r"^digest_(\d{4}-\d{2}-\d{2})\.json$")
+_POLISH_DIACRITICS = frozenset("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ")
+_DIACRITICS_RETRY_NOTICE = (
+    "\n\nUWAGA KOREKCYJNA: Poprzednia odpowiedź nie zawierała polskich znaków "
+    "diakrytycznych (ą, ć, ę, ł, ń, ó, ś, ź, ż). Wygeneruj ponownie ten sam wątek "
+    "z pełną polską ortografią i znakami diakrytycznymi."
+)
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -65,13 +71,15 @@ STAGE1_SYSTEM_INSTRUCTION = (
     "wyceny startupów bez produktu, dramy w social media oraz clickbaitowe listy narzędzi.\n"
     "- W polu article_urls umieszczaj wyłącznie dokładne adresy url z danych wejściowych. "
     "Nie wolno wymyślać ani skracać URL-i.\n"
-    "- Tytuły robocze i uzasadnienia pisz wyłącznie po polsku, neutralnie i bez clickbaitu."
+    "- Tytuły robocze i uzasadnienia pisz wyłącznie po polsku, neutralnie i bez clickbaitu.\n"
+    "- ZAWSZE używaj pełnych polskich znaków diakrytycznych (ą, ć, ę, ł, ń, ó, ś, ź, ż) — zakaz pisania po polsku w samym ASCII (bez „ogonków”)."
 )
 
 STAGE2_SYSTEM_INSTRUCTION = (
     "Jesteś syntezatorem rzetelnej wiedzy dla przeglądu AI Digest MVP.\n"
     "Zasady krytyczne:\n"
     "- Pisz wyłącznie po polsku, stylem dosłownym, rzeczowym i neutralnym (ergonomia AuDHD).\n"
+    "- ZAWSZE używaj pełnych polskich znaków diakrytycznych (ą, ć, ę, ł, ń, ó, ś, ź, ż) — zakaz pisania po polsku w samym ASCII (bez „ogonków”).\n"
     "- Zero clickbaitu, metafor, wykrzykników (!) oraz słów ALL CAPS "
     "(poza technicznymi akronimami typu LLM, RAG, MCP, API, SDK, GPU, TPU, OPENAI, PYTORCH, "
     "OLLAMA, LLAMA, GITHUB, NVIDIA, DEEPSEEK, GEMINI, CLAUDE, MISTRAL, BIELIK, PLLUM, PYTHON).\n"
@@ -150,6 +158,51 @@ def create_gemini_client(api_key: str) -> Any:
             ),
         ),
     )
+
+
+def _lacks_polish_diacritics(topic: TopicSynthesis) -> bool:
+    combined = f"{topic.topic_headline_pl} {topic.summary_pl}".strip()
+    return len(combined) >= 80 and not any(ch in _POLISH_DIACRITICS for ch in combined)
+
+
+def _retry_for_polish_diacritics(
+    topic: TopicSynthesis,
+    *,
+    client: Any,
+    model: str,
+    user_input: str,
+    call_timeout_sec: Optional[float],
+    idx: int,
+    total_clusters: int,
+) -> TopicSynthesis:
+    if not _lacks_polish_diacritics(topic):
+        return topic
+    print(
+        f"Ostrzeżenie Etapu 2 [{idx}/{total_clusters}]: brak polskich znaków diakrytycznych "
+        f"— wykonuję próbę korekcyjną ({model}).",
+        file=sys.stderr,
+        flush=True,
+    )
+    try:
+        retried = _call_structured_interaction(
+            client,
+            model=model,
+            system_instruction=STAGE2_SYSTEM_INSTRUCTION,
+            user_input=user_input + _DIACRITICS_RETRY_NOTICE,
+            response_model=TopicSynthesis,
+            temperature=0.1,
+            call_timeout_sec=call_timeout_sec,
+        )
+        if not _lacks_polish_diacritics(retried):
+            return retried
+    except Exception as exc:
+        print(
+            f"Ostrzeżenie Etapu 2 [{idx}/{total_clusters}]: próba korekcyjna nie powiodła się "
+            f"({exc}) — zachowuję pierwotną odpowiedź.",
+            file=sys.stderr,
+            flush=True,
+        )
+    return topic
 
 
 def _index_articles_by_url(articles: list[Article]) -> dict[str, Article]:
@@ -432,6 +485,15 @@ def synthesize_digest(
                     temperature=0.1,
                     call_timeout_sec=call_timeout_sec,
                 )
+                topic = _retry_for_polish_diacritics(
+                    topic,
+                    client=client,
+                    model=active_model,
+                    user_input=user_input,
+                    call_timeout_sec=call_timeout_sec,
+                    idx=idx,
+                    total_clusters=total_clusters,
+                )
                 topics.append(topic)
                 cluster_error = None
                 elapsed = time.monotonic() - started
@@ -468,6 +530,15 @@ def synthesize_digest(
                     response_model=TopicSynthesis,
                     temperature=0.1,
                     call_timeout_sec=call_timeout_sec,
+                )
+                topic = _retry_for_polish_diacritics(
+                    topic,
+                    client=client,
+                    model=active_model,
+                    user_input=user_input,
+                    call_timeout_sec=call_timeout_sec,
+                    idx=idx,
+                    total_clusters=total_clusters,
                 )
                 topics.append(topic)
                 cluster_error = None

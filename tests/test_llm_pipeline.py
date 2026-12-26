@@ -286,3 +286,59 @@ def test_dry_run_summary_and_save_digest_json(tmp_path: Path) -> None:
     saved = save_digest_json(artifact, output_dir=tmp_path)
     assert saved == tmp_path / "digest_2026-12-25.json"
     assert saved.exists()
+
+
+def test_synthesize_digest_retries_when_polish_diacritics_missing() -> None:
+    article = _article("openai", "PRIMARY", "https://openai.com/news/diacritics")
+    selection = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Test polskich znaków",
+                rationale_pl="Weryfikacja ortografii.",
+                article_urls=[article.url],
+            )
+        ]
+    )
+    ascii_topic = {
+        "topic_headline_pl": "Anthropic wydaje nowe modele przy restrykcjach dotyczacych badan nad LLM",
+        "summary_pl": (
+            "Udostepniono modele przy nizszym koszcie uniemozliwiajacym naduzycia "
+            "oraz zachowaniu cen bazowych za milion tokenow."
+        ),
+        "category": "MODELE",
+        "evidence_tier": "SHIPPED",
+        "source_verification": "VENDOR_ONLY",
+        "facts": [
+            {
+                "text": "Model osiagnal lepszy wynik w benchmarku.",
+                "source_url": article.url,
+                "source_name": article.source_name,
+            }
+        ],
+        "coverage_status": "FULL_TEXT",
+    }
+    fixed_topic = {
+        **ascii_topic,
+        "topic_headline_pl": "Anthropic wydaje nowe modele przy restrykcjach dotyczących badań nad LLM",
+        "summary_pl": (
+            "Udostępniono modele przy niższym koszcie uniemożliwiającym nadużycia "
+            "oraz zachowaniu cen bazowych za milion tokenów."
+        ),
+    }
+
+    responses = [json.dumps(ascii_topic), json.dumps(fixed_topic)]
+    call_idx = 0
+
+    def handler(_kwargs):
+        nonlocal call_idx
+        resp = responses[call_idx]
+        call_idx += 1
+        return resp
+
+    client = _FakeClient(handler)
+    digest = synthesize_digest(selection, [article], client=client)
+
+    assert len(client.interactions.calls) == 2
+    assert "UWAGA KOREKCYJNA" in client.interactions.calls[1]["input"]
+    assert "ż" in digest.topics[0].summary_pl
+    assert "ą" in digest.topics[0].topic_headline_pl
