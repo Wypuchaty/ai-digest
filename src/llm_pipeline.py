@@ -57,7 +57,7 @@ STAGE1_SYSTEM_INSTRUCTION = (
     "Zasady krytyczne:\n"
     "- Dąż do zwrócenia pełnej liczby max_topics odrębnych klastrów (o ile pozwala na to "
     "liczba wartościowych wydarzeń w danych wejściowych), uporządkowanych malejąco według wagi: "
-    "pierwsze 7 to najważniejsze wątki tygodnia (trafią na górę wydania z pełną syntezą), "
+    "pierwsze primary_topics to najważniejsze wątki tygodnia (trafią na górę wydania z pełną syntezą), "
     "a kolejne (aż do max_topics) trafią do zwiniętej sekcji „Więcej z tygodnia”.\n"
     "- TWARDA REGUŁA: 1 klaster = 1 konkretne wydanie, narzędzie, badanie lub spójny temat. "
     "Nie łącz niepowiązanych newsów w jeden klaster.\n"
@@ -161,7 +161,21 @@ def create_gemini_client(api_key: str) -> Any:
 
 
 def _lacks_polish_diacritics(topic: TopicSynthesis) -> bool:
-    combined = f"{topic.topic_headline_pl} {topic.summary_pl}".strip()
+    header_text = f"{topic.topic_headline_pl} {topic.summary_pl}".strip()
+    body_text = " ".join(
+        [topic.practical_takeaway_pl or "", *(pt.text for pt in topic.facts)]
+    ).strip()
+    for segment in (header_text, body_text):
+        if len(segment) >= 80 and not any(ch in _POLISH_DIACRITICS for ch in segment):
+            return True
+    return False
+
+
+def _selection_lacks_polish_diacritics(selection: Stage1Selection) -> bool:
+    combined = " ".join(
+        f"{cluster.working_title_pl} {cluster.rationale_pl}".strip()
+        for cluster in selection.clusters
+    ).strip()
     return len(combined) >= 80 and not any(ch in _POLISH_DIACRITICS for ch in combined)
 
 
@@ -268,6 +282,7 @@ def select_and_group_topics(
     client: Any,
     model: str = DEFAULT_STAGE1_MODEL,
     max_topics: int = DEFAULT_MAX_TOPICS,
+    primary_topics: Optional[int] = None,
     call_timeout_sec: Optional[float] = 90.0,
     max_retries: int = 0,
     retry_delay_sec: float = 3.0,
@@ -275,6 +290,11 @@ def select_and_group_topics(
     if not articles or max_topics <= 0:
         return Stage1Selection(clusters=[])
 
+    resolved_primary = (
+        min(DEFAULT_MAX_TOPICS, max_topics)
+        if primary_topics is None
+        else max(0, min(primary_topics, max_topics))
+    )
     compact_articles = [
         {
             "source_name": article.source_name,
@@ -288,6 +308,7 @@ def select_and_group_topics(
         for article in articles
     ]
     user_input = (
+        f"Liczba wątków głównych (primary_topics): {resolved_primary}\n"
         f"Limit wątków (max_topics): {max_topics}\n\n"
         f"ARTYKUŁY WEJŚCIOWE (JSON):\n"
         f"{json.dumps(compact_articles, ensure_ascii=False, indent=2)}"
@@ -322,6 +343,33 @@ def select_and_group_topics(
     if raw_selection is None:
         assert last_exc is not None
         raise last_exc
+
+    if _selection_lacks_polish_diacritics(raw_selection):
+        print(
+            f"Ostrzeżenie Etapu 1: brak polskich znaków diakrytycznych "
+            f"— wykonuję próbę korekcyjną ({model}).",
+            file=sys.stderr,
+            flush=True,
+        )
+        try:
+            retried = _call_structured_interaction(
+                client,
+                model=model,
+                system_instruction=STAGE1_SYSTEM_INSTRUCTION,
+                user_input=user_input + _DIACRITICS_RETRY_NOTICE,
+                response_model=Stage1Selection,
+                temperature=0.1,
+                call_timeout_sec=call_timeout_sec,
+            )
+            if not _selection_lacks_polish_diacritics(retried):
+                raw_selection = retried
+        except Exception as exc:
+            print(
+                f"Ostrzeżenie Etapu 1: próba korekcyjna nie powiodła się ({exc}) "
+                "— zachowuję pierwotną odpowiedź.",
+                file=sys.stderr,
+                flush=True,
+            )
 
     by_url = _index_articles_by_url(articles)
     sanitized_clusters: list[TopicCluster] = []
@@ -663,6 +711,7 @@ def run_pipeline(
         client=active_client,
         model=resolved_stage1,
         max_topics=total_limit,
+        primary_topics=primary_limit,
         max_retries=2 if client is None else 0,
     )
     primary_clusters = selection.clusters[:primary_limit]

@@ -342,3 +342,99 @@ def test_synthesize_digest_retries_when_polish_diacritics_missing() -> None:
     assert "UWAGA KOREKCYJNA" in client.interactions.calls[1]["input"]
     assert "ż" in digest.topics[0].summary_pl
     assert "ą" in digest.topics[0].topic_headline_pl
+
+
+def test_select_and_group_topics_retries_when_polish_diacritics_missing() -> None:
+    article = _article("openai", "PRIMARY", "https://openai.com/news/stage1-diacritics")
+    ascii_selection = {
+        "clusters": [
+            {
+                "working_title_pl": "Nowe narzedzie do testowania agentow AI w srodowisku lokalnym",
+                "rationale_pl": "Wazne wydanie ulatwiajace uruchamianie badan regresji bez zaleznosci od chmury.",
+                "article_urls": [article.url],
+            }
+        ]
+    }
+    fixed_selection = {
+        "clusters": [
+            {
+                "working_title_pl": "Nowe narzędzie do testowania agentów AI w środowisku lokalnym",
+                "rationale_pl": "Ważne wydanie ułatwiające uruchamianie badań regresji bez zależności od chmury.",
+                "article_urls": [article.url],
+            }
+        ]
+    }
+    responses = [json.dumps(ascii_selection), json.dumps(fixed_selection)]
+    call_idx = 0
+
+    def handler(_kwargs):
+        nonlocal call_idx
+        resp = responses[call_idx]
+        call_idx += 1
+        return resp
+
+    client = _FakeClient(handler)
+    selection = select_and_group_topics(
+        [article], client=client, max_topics=5, primary_topics=2
+    )
+
+    assert len(client.interactions.calls) == 2
+    assert "Liczba wątków głównych (primary_topics): 2" in client.interactions.calls[0]["input"]
+    assert "UWAGA KOREKCYJNA" in client.interactions.calls[1]["input"]
+    assert "ę" in selection.clusters[0].working_title_pl
+
+
+def test_synthesize_digest_retries_when_facts_lack_polish_diacritics() -> None:
+    article = _article("openai", "PRIMARY", "https://openai.com/news/facts-diacritics")
+    selection = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Test znaków w faktach",
+                rationale_pl="Weryfikacja ortografii w ciele wątku.",
+                article_urls=[article.url],
+            )
+        ]
+    )
+    ascii_facts_topic = {
+        "topic_headline_pl": "Nowe narzędzie do ewaluacji",
+        "summary_pl": "Opublikowano pakiet ułatwiający lokalne badania jakości modeli.",
+        "category": "NARZEDZIA",
+        "evidence_tier": "SHIPPED",
+        "source_verification": "VENDOR_ONLY",
+        "practical_takeaway_pl": "Zespoly moga uruchamiac testy bez zewnetrznej chmury.",
+        "facts": [
+            {
+                "text": "Biblioteka wspiera zapisywanie wynikow oraz porownywanie wersji promptow w lokalnym pliku.",
+                "source_url": article.url,
+                "source_name": article.source_name,
+            }
+        ],
+        "coverage_status": "FULL_TEXT",
+    }
+    fixed_topic = {
+        **ascii_facts_topic,
+        "practical_takeaway_pl": "Zespoły mogą uruchamiać testy bez zewnętrznej chmury.",
+        "facts": [
+            {
+                "text": "Biblioteka wspiera zapisywanie wyników oraz porównywanie wersji promptów w lokalnym pliku.",
+                "source_url": article.url,
+                "source_name": article.source_name,
+            }
+        ],
+    }
+    responses = [json.dumps(ascii_facts_topic), json.dumps(fixed_topic)]
+    call_idx = 0
+
+    def handler(_kwargs):
+        nonlocal call_idx
+        resp = responses[call_idx]
+        call_idx += 1
+        return resp
+
+    client = _FakeClient(handler)
+    digest = synthesize_digest(selection, [article], client=client)
+
+    assert len(client.interactions.calls) == 2
+    assert "UWAGA KOREKCYJNA" in client.interactions.calls[1]["input"]
+    assert "ł" in digest.topics[0].practical_takeaway_pl
+    assert "ó" in digest.topics[0].facts[0].text

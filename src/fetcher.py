@@ -3,6 +3,7 @@ from __future__ import annotations
 import calendar
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from html import unescape
 from html.parser import HTMLParser
@@ -25,6 +26,7 @@ SOURCES_PATH = ROOT / "config" / "sources.json"
 DEFAULT_WINDOW_HOURS = 168
 FULL_TEXT_CHAR_THRESHOLD = 900
 UNDATED_FEED_MAX_ITEMS = 5
+DEFAULT_FETCH_WORKERS = 6
 
 HEADERS = {
     "User-Agent": "AIDigestMVP/0.1 (+personal anti-hype weekly RSS reader)"
@@ -112,6 +114,102 @@ def normalize_url(url: str) -> str:
     return urlunsplit((scheme, netloc, path, query, ""))
 
 
+def _fetch_single_source(
+    client: httpx.Client,
+    src: SourceConfig,
+    *,
+    cutoff: datetime,
+    only_recent: bool,
+    include_undated_top: bool,
+) -> tuple[FeedStatus, list[Article]]:
+    status = FeedStatus(
+        id=src.id,
+        name=src.name,
+        role=src.role,
+        language=src.language,
+        rss_url=src.rss_url,
+    )
+    source_articles: list[Article] = []
+    source_seen_urls: set[str] = set()
+    try:
+        resp = client.get(src.rss_url)
+        status.http_status = resp.status_code
+        if resp.status_code != 200:
+            status.error = f"HTTP {resp.status_code}"
+            return status, source_articles
+
+        feed = feedparser.parse(resp.text)
+        entries = feed.entries or []
+        status.total_entries = len(entries)
+        if not entries:
+            status.error = "Brak wpisów w kanale (pusty lub niepoprawny XML)"
+            return status, source_articles
+
+        char_lengths: list[int] = []
+        recent_count = 0
+        undated_accepted = 0
+        for entry in entries:
+            body = extract_entry_text(entry)
+            char_len = len(body)
+            char_lengths.append(char_len)
+
+            dt = parse_entry_datetime(entry)
+            if dt is not None:
+                is_recent = dt >= cutoff
+            elif include_undated_top and undated_accepted < UNDATED_FEED_MAX_ITEMS:
+                is_recent = True
+                undated_accepted += 1
+            else:
+                is_recent = False
+
+            if is_recent:
+                recent_count += 1
+
+            raw_url = (entry.get("link") or "").strip()
+            if not raw_url:
+                continue
+
+            norm_url = normalize_url(raw_url)
+            if not norm_url or norm_url in source_seen_urls:
+                continue
+            source_seen_urls.add(norm_url)
+
+            if only_recent and not is_recent:
+                continue
+
+            source_articles.append(
+                Article(
+                    source_id=src.id,
+                    source_name=src.name,
+                    role=src.role,
+                    language=src.language,
+                    title=strip_html(entry.get("title", "")),
+                    url=raw_url,
+                    normalized_url=norm_url,
+                    published_utc=dt,
+                    is_recent=is_recent,
+                    text=body,
+                    char_len=char_len,
+                    coverage_status=(
+                        "FULL_TEXT"
+                        if char_len >= FULL_TEXT_CHAR_THRESHOLD
+                        else "SNIPPET_ONLY"
+                    ),
+                )
+            )
+
+        avg_len = int(sum(char_lengths) / len(char_lengths)) if char_lengths else 0
+        status.recent_count = recent_count
+        status.avg_chars = avg_len
+        status.coverage_status = (
+            "FULL_TEXT" if avg_len >= FULL_TEXT_CHAR_THRESHOLD else "SNIPPET_ONLY"
+        )
+    except Exception as exc:
+        status.error = str(exc)
+
+    return status, source_articles
+
+
 def _fetch_with_client(
     client: httpx.Client,
     sources: list[SourceConfig],
@@ -121,98 +219,37 @@ def _fetch_with_client(
     include_undated_top: bool,
     now_utc: datetime,
 ) -> tuple[list[FeedStatus], list[Article]]:
+    if not sources:
+        return [], []
+
     cutoff = now_utc - timedelta(hours=hours)
+
+    def _run_one(src: SourceConfig) -> tuple[FeedStatus, list[Article]]:
+        return _fetch_single_source(
+            client,
+            src,
+            cutoff=cutoff,
+            only_recent=only_recent,
+            include_undated_top=include_undated_top,
+        )
+
+    if len(sources) > 1:
+        max_workers = min(DEFAULT_FETCH_WORKERS, len(sources))
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            results = list(executor.map(_run_one, sources))
+    else:
+        results = [_run_one(sources[0])]
+
     statuses: list[FeedStatus] = []
     articles: list[Article] = []
     seen_urls: set[str] = set()
-
-    for src in sources:
-        status = FeedStatus(
-            id=src.id,
-            name=src.name,
-            role=src.role,
-            language=src.language,
-            rss_url=src.rss_url,
-        )
-        try:
-            resp = client.get(src.rss_url)
-            status.http_status = resp.status_code
-            if resp.status_code != 200:
-                status.error = f"HTTP {resp.status_code}"
-                statuses.append(status)
-                continue
-
-            feed = feedparser.parse(resp.text)
-            entries = feed.entries or []
-            status.total_entries = len(entries)
-            if not entries:
-                status.error = "Brak wpisów w kanale (pusty lub niepoprawny XML)"
-                statuses.append(status)
-                continue
-
-            char_lengths: list[int] = []
-            recent_count = 0
-            undated_accepted = 0
-            for entry in entries:
-                body = extract_entry_text(entry)
-                char_len = len(body)
-                char_lengths.append(char_len)
-
-                dt = parse_entry_datetime(entry)
-                if dt is not None:
-                    is_recent = dt >= cutoff
-                elif include_undated_top and undated_accepted < UNDATED_FEED_MAX_ITEMS:
-                    is_recent = True
-                    undated_accepted += 1
-                else:
-                    is_recent = False
-
-                if is_recent:
-                    recent_count += 1
-
-                raw_url = (entry.get("link") or "").strip()
-                if not raw_url:
-                    continue
-
-                norm_url = normalize_url(raw_url)
-                if not norm_url or norm_url in seen_urls:
-                    continue
-                seen_urls.add(norm_url)
-
-                if only_recent and not is_recent:
-                    continue
-
-                articles.append(
-                    Article(
-                        source_id=src.id,
-                        source_name=src.name,
-                        role=src.role,
-                        language=src.language,
-                        title=strip_html(entry.get("title", "")),
-                        url=raw_url,
-                        normalized_url=norm_url,
-                        published_utc=dt,
-                        is_recent=is_recent,
-                        text=body,
-                        char_len=char_len,
-                        coverage_status=(
-                            "FULL_TEXT"
-                            if char_len >= FULL_TEXT_CHAR_THRESHOLD
-                            else "SNIPPET_ONLY"
-                        ),
-                    )
-                )
-
-            avg_len = int(sum(char_lengths) / len(char_lengths)) if char_lengths else 0
-            status.recent_count = recent_count
-            status.avg_chars = avg_len
-            status.coverage_status = (
-                "FULL_TEXT" if avg_len >= FULL_TEXT_CHAR_THRESHOLD else "SNIPPET_ONLY"
-            )
-        except Exception as exc:
-            status.error = str(exc)
-
+    for status, source_articles in results:
         statuses.append(status)
+        for article in source_articles:
+            if article.normalized_url in seen_urls:
+                continue
+            seen_urls.add(article.normalized_url)
+            articles.append(article)
 
     return statuses, articles
 
@@ -358,42 +395,55 @@ def extract_article_text_from_html(html_doc: str) -> str:
     return fallback_text
 
 
+def _enrich_single_article(
+    client: httpx.Client,
+    article: Article,
+    *,
+    timeout: float,
+) -> Article:
+    if article.coverage_status == "FULL_TEXT" or not article.url:
+        return article
+    try:
+        resp = client.get(article.url, timeout=timeout)
+        if resp.status_code != 200:
+            return article
+        extracted = extract_article_text_from_html(resp.text)
+        if len(extracted) > article.char_len:
+            return article.model_copy(
+                update={
+                    "text": extracted,
+                    "char_len": len(extracted),
+                    "coverage_status": (
+                        "FULL_TEXT"
+                        if len(extracted) >= FULL_TEXT_CHAR_THRESHOLD
+                        else "SNIPPET_ONLY"
+                    ),
+                }
+            )
+        return article
+    except Exception:
+        return article
+
+
 def _enrich_with_client(
     client: httpx.Client,
     articles: list[Article],
     *,
     timeout: float,
 ) -> list[Article]:
-    enriched: list[Article] = []
-    for article in articles:
-        if article.coverage_status == "FULL_TEXT" or not article.url:
-            enriched.append(article)
-            continue
-        try:
-            resp = client.get(article.url, timeout=timeout)
-            if resp.status_code != 200:
-                enriched.append(article)
-                continue
-            extracted = extract_article_text_from_html(resp.text)
-            if len(extracted) > article.char_len:
-                enriched.append(
-                    article.model_copy(
-                        update={
-                            "text": extracted,
-                            "char_len": len(extracted),
-                            "coverage_status": (
-                                "FULL_TEXT"
-                                if len(extracted) >= FULL_TEXT_CHAR_THRESHOLD
-                                else "SNIPPET_ONLY"
-                            ),
-                        }
-                    )
-                )
-            else:
-                enriched.append(article)
-        except Exception:
-            enriched.append(article)
-    return enriched
+    if not articles:
+        return []
+    if len(articles) == 1:
+        return [_enrich_single_article(client, articles[0], timeout=timeout)]
+
+    max_workers = min(DEFAULT_FETCH_WORKERS, len(articles))
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        return list(
+            executor.map(
+                lambda art: _enrich_single_article(client, art, timeout=timeout),
+                articles,
+            )
+        )
 
 
 def enrich_articles_full_text(

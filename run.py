@@ -140,6 +140,14 @@ def main(argv: Optional[list[str]] = None) -> int:
             print(json.dumps(summary, ensure_ascii=False, indent=2))
             return 0
 
+        if not articles:
+            print(
+                f"Błąd uruchomienia: brak artykułów w oknie {args.hours}h — "
+                "pomijam generowanie i publikację pustego wydania.",
+                file=sys.stderr,
+            )
+            return 1
+
         artifact = run_pipeline(
             articles,
             feed_statuses=statuses,
@@ -150,6 +158,19 @@ def main(argv: Optional[list[str]] = None) -> int:
             window_hours=args.hours,
             output_dir=output_dir,
         )
+        if not artifact.digest.topics:
+            print(
+                "Błąd uruchomienia: pipeline nie wygenerował żadnego wątku głównego — "
+                "pomijam zapis pustego wydania.",
+                file=sys.stderr,
+            )
+            return 1
+        if not artifact.is_valid:
+            error_count = sum(1 for issue in artifact.issues if issue.severity == "error")
+            print(
+                f"Ostrzeżenie: wydanie zawiera błędy walidacji (liczba: {error_count}).",
+                file=sys.stderr,
+            )
         json_path = save_digest_json(artifact, output_dir=output_dir)
         html_path = save_digest_html(artifact, output_dir=output_dir)
 

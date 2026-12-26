@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import shutil
 import xml.etree.ElementTree as ET
@@ -19,7 +20,9 @@ DEFAULT_TEMPLATE_PATH = ROOT / "templates" / "digest.html"
 DEFAULT_ARCHIVE_TEMPLATE_PATH = ROOT / "templates" / "index.html"
 DEFAULT_PWA_DIR = ROOT / "templates" / "pwa"
 DEFAULT_OUTPUT_DIR = ROOT / "output"
-DEFAULT_SITE_URL = "https://wypuchaty.github.io/ai-digest/"
+DEFAULT_SITE_URL = os.getenv(
+    "AI_DIGEST_SITE_URL", "https://wypuchaty.github.io/ai-digest/"
+)
 
 _PWA_ASSET_FILES = (
     "manifest.webmanifest",
@@ -476,12 +479,6 @@ def _render_story(
 
     return (
         f'<article class="story" id="{story_id}" data-story-id="{story_id}">'
-        '<div class="story-mute-shield" hidden>'
-        '<button type="button" class="story-mute-reveal" data-action="reveal-muted" '
-        f'data-story-id="{story_id}">'
-        'Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać'
-        "</button>"
-        "</div>"
         '<div class="story-body">'
         '<div class="story-eyebrow">'
         f'<span class="story-number">{index:02d}</span>'
@@ -534,9 +531,6 @@ def _render_story(
 def _render_secondary_story(index: int, topic: SecondaryTopic) -> str:
     story_id = f"more-story-{index}"
     headline = html.escape(topic.topic_headline_pl.strip())
-    tier_mod = topic.evidence_tier.lower()
-    tier_label = _EVIDENCE_TIER_LABELS.get(topic.evidence_tier, html.escape(topic.evidence_tier))
-    category_label = _CATEGORY_LABELS.get(topic.category, html.escape(topic.category))
     summary = topic.summary_pl.strip()
     lead_html = f'<p class="story-lead">{html.escape(summary)}</p>' if summary else ""
 
@@ -575,17 +569,9 @@ def _render_secondary_story(index: int, topic: SecondaryTopic) -> str:
     return (
         f'<article class="story story--secondary" id="{story_id}" '
         f'data-story-id="{story_id}" data-secondary="true">'
-        '<div class="story-mute-shield" hidden>'
-        '<button type="button" class="story-mute-reveal" data-action="reveal-muted" '
-        f'data-story-id="{story_id}">'
-        'Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać'
-        "</button>"
-        "</div>"
         '<div class="story-body">'
         '<div class="story-eyebrow">'
         f'<span class="story-number">{index:02d}</span>'
-        f'<span class="badge-tier badge-tier--{html.escape(tier_mod, quote=True)}">{html.escape(tier_label)}</span>'
-        f'<span class="badge-category">{html.escape(category_label)}</span>'
         f"{sources_span}"
         "</div>"
         f'<h3 class="story-headline story-headline--secondary">{headline}</h3>'
@@ -698,50 +684,6 @@ def _render_status_panel(artifact: DigestArtifact) -> str:
         f"{feeds_html}"
         f"{issues_html}"
         f"{meta_html}"
-        "</div>"
-        "</details>"
-    )
-
-
-def _render_audio_bar() -> str:
-    return (
-        '<section class="audio-bar" id="audio-bar" aria-label="Tygodniowy briefing do słuchania" hidden>'
-        '<span class="audio-label">Briefing do słuchania</span>'
-        '<div class="audio-controls">'
-        '<button type="button" class="audio-btn" data-action="audio-play">Odtwórz</button>'
-        '<button type="button" class="audio-btn" data-action="audio-pause" aria-pressed="false">Pauza</button>'
-        '<button type="button" class="audio-btn" data-action="audio-stop">Stop</button>'
-        '<label class="audio-rate-label" for="audio-rate">Tempo</label>'
-        '<select id="audio-rate" class="audio-rate-select">'
-        '<option value="0.9">0.9x</option>'
-        '<option value="1.0" selected>1.0x</option>'
-        '<option value="1.2">1.2x</option>'
-        "</select>"
-        "</div>"
-        '<span class="audio-status" id="audio-status" role="status"></span>'
-        "</section>"
-    )
-
-
-def _render_mute_panel() -> str:
-    return (
-        '<details class="mute-panel" id="mute-panel">'
-        '<summary>Filtr tematów <span class="mute-count" id="mute-count"></span></summary>'
-        '<div class="mute-panel-body">'
-        '<form class="mute-form" id="mute-form">'
-        '<label class="mute-label" for="mute-keyword-input">'
-        "Wycisz wątki zawierające słowo lub frazę"
-        "</label>"
-        '<div class="mute-input-row">'
-        '<input id="mute-keyword-input" class="mute-input" type="text" '
-        'autocomplete="off" placeholder="np. benchmark, regulacje">'
-        '<button type="submit" class="mute-submit-btn">Dodaj</button>'
-        '<button type="button" class="mute-undo-btn" data-action="undo-mute" '
-        'id="mute-undo-btn" hidden>Cofnij</button>'
-        "</div>"
-        "</form>"
-        '<div class="mute-chips" id="mute-chips" aria-label="Wyciszone słowa-klucze"></div>'
-        '<p class="mute-status" id="mute-status" role="status"></p>'
         "</div>"
         "</details>"
     )
@@ -1455,8 +1397,6 @@ def render_digest_html(
             '<span class="label-collapse">Zwiń wszystkie</span>'
             "</button>"
             "</div>"
-            f"{_render_audio_bar()}"
-            f"{_render_mute_panel()}"
             f'<div class="stories-list">{"".join(stories)}</div>'
             "</section>"
         )

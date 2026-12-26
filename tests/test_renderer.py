@@ -401,7 +401,7 @@ def test_security_xss_and_url_sanitization() -> None:
     assert "<script>alert(1)</script>" in parsed["digest"]["topics"][0]["topic_headline_pl"]
 
 
-def test_density_read_toggle_copy_markdown_mute_shortcuts_and_audio() -> None:
+def test_density_read_toggle_copy_markdown_and_shortcuts() -> None:
     topic = _sample_artifact().digest.topics[0].model_copy(
         update={
             "quotes": [
@@ -434,8 +434,11 @@ def test_density_read_toggle_copy_markdown_mute_shortcuts_and_audio() -> None:
     assert 'command="--copy-markdown"' in rendered
     assert 'commandfor="story-1"' in rendered
     assert "Kopiuj jako Markdown" in rendered
-    assert "aid_muted_keywords" in rendered
-    assert 'id="mute-panel"' in rendered
+    assert 'id="audio-bar"' not in rendered
+    assert 'id="mute-panel"' not in rendered
+    assert "story-mute-shield" not in rendered
+    assert "speechSynthesis" not in rendered
+    assert "aid_muted_keywords" not in rendered
     assert "Skróty klawiszowe" in rendered
     assert "<kbd>j</kbd>" in rendered
     assert "<kbd>k</kbd>" in rendered
@@ -446,8 +449,6 @@ def test_density_read_toggle_copy_markdown_mute_shortcuts_and_audio() -> None:
     assert 'tag === "TEXTAREA"' in rendered
     assert 'tag === "SELECT"' in rendered
     assert "isComposing" in rendered
-    assert 'id="audio-bar"' in rendered
-    assert '"pl-PL"' in rendered
     assert "Kontynuacja" in rendered
     assert "Dodano obsługę lokalnych modeli." in rendered
     assert "Kluczowe cytaty" in rendered
@@ -500,6 +501,15 @@ def test_more_from_the_week_section_and_newsletter_audhd() -> None:
     assert '<details class="more-stories-panel" id="more-stories-panel">' in rendered
     assert '<details class="more-stories-panel" id="more-stories-panel" open' not in rendered
     assert "Więcej z tygodnia: +1" in rendered
+    more_section_match = re.search(
+        r'<details class="more-stories-panel" id="more-stories-panel">(.*?)</details>',
+        rendered,
+        flags=re.DOTALL,
+    )
+    assert more_section_match is not None
+    more_section_html = more_section_match.group(1)
+    assert "badge-tier" not in more_section_html
+    assert "badge-category" not in more_section_html
     assert "secondary-source-role--primary" in rendered
     assert "secondary-source-role--independent" in rendered
     assert "Pierwotne" in rendered
@@ -570,6 +580,10 @@ def test_time_travel_navigation_archive_rss_and_pwa(tmp_path: Path) -> None:
     manifest = json.loads((tmp_path / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["name"] == "AI Digest"
     assert manifest["background_color"] == "#FAF7F2"
+
+    sw_js = (tmp_path / "sw.js").read_text(encoding="utf-8")
+    assert 'url.pathname.endsWith(".xml")' in sw_js
+    assert 'url.pathname.endsWith(".webmanifest")' in sw_js
 
 
 def test_archive_index_empty_state_audhd(tmp_path: Path) -> None:
@@ -666,12 +680,25 @@ def test_run_cli_from_json_and_export_email(tmp_path: Path) -> None:
 def test_run_cli_full_flow_defaults(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     artifact = _sample_artifact()
     captured: dict[str, object] = {}
+    sample_article = Article(
+        source_id="openai",
+        source_name="OpenAI News",
+        role="PRIMARY",
+        language="en",
+        title="Sample release note",
+        url="https://openai.test/evals",
+        normalized_url="https://openai.test/evals",
+        is_recent=True,
+        text="Release notes.",
+        char_len=14,
+        coverage_status="SNIPPET_ONLY",
+    )
 
     monkeypatch.setattr(run_cli, "load_sources", lambda _path: [])
 
     def _fake_fetch(_sources, **kwargs):
         captured["hours"] = kwargs["hours"]
-        return artifact.feed_statuses, []
+        return artifact.feed_statuses, [sample_article]
 
     def _fake_pipeline(_articles, **kwargs):
         captured["max_topics"] = kwargs["max_topics"]
@@ -690,3 +717,57 @@ def test_run_cli_full_flow_defaults(monkeypatch: pytest.MonkeyPatch, tmp_path: P
     assert (tmp_path / "digest_2026-12-25.html").is_file()
     assert (tmp_path / "index.html").is_file()
     assert (tmp_path / "feed.xml").is_file()
+
+
+def test_run_cli_aborts_on_empty_articles(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(run_cli, "load_sources", lambda _path: [])
+    monkeypatch.setattr(run_cli, "fetch_all_feeds", lambda *_a, **_kw: ([], []))
+
+    def _fail_pipeline(*_args, **_kwargs):
+        raise AssertionError("LLM pipeline nie powinien uruchomić się bez artykułów.")
+
+    monkeypatch.setattr(run_cli, "run_pipeline", _fail_pipeline)
+
+    exit_code = run_cli.main(["--output-dir", str(tmp_path), "--no-open"])
+    assert exit_code == 1
+    assert "brak artykułów" in capsys.readouterr().err
+    assert not list(tmp_path.glob("digest_*.json"))
+    assert not list(tmp_path.glob("digest_*.html"))
+
+
+def test_run_cli_aborts_on_empty_topics(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+) -> None:
+    empty_artifact = _sample_artifact(topics=[])
+    sample_article = Article(
+        source_id="openai",
+        source_name="OpenAI News",
+        role="PRIMARY",
+        language="en",
+        title="Sample",
+        url="https://openai.test/sample",
+        normalized_url="https://openai.test/sample",
+        is_recent=True,
+        text="Body",
+        char_len=4,
+        coverage_status="SNIPPET_ONLY",
+    )
+    monkeypatch.setattr(run_cli, "load_sources", lambda _path: [])
+    monkeypatch.setattr(
+        run_cli,
+        "fetch_all_feeds",
+        lambda *_a, **_kw: (empty_artifact.feed_statuses, [sample_article]),
+    )
+    monkeypatch.setattr(run_cli, "run_pipeline", lambda *_a, **_kw: empty_artifact)
+
+    exit_code = run_cli.main(["--output-dir", str(tmp_path), "--no-open"])
+    assert exit_code == 1
+    assert "nie wygenerował żadnego wątku" in capsys.readouterr().err
+    assert not list(tmp_path.glob("digest_*.json"))
+    assert not list(tmp_path.glob("digest_*.html"))

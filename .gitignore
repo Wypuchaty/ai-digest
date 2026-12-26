@@ -1,6 +1,7 @@
 # Srodowisko i sekrety
 .env
 .env.*
+!.env.example
 *.log
 *.bak
 .DS_Store

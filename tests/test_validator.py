@@ -220,3 +220,52 @@ def test_microcopy_and_hype_warnings_with_allowlist() -> None:
     all_caps_msgs = [i.message for i in res.issues if i.code == "MICROCOPY_ALL_CAPS"]
     assert all("OPENAI" not in m and "PYTORCH" not in m for m in all_caps_msgs)
     assert any("BARDZO" in m for m in all_caps_msgs)
+
+
+def test_topic_with_no_verified_sources_is_removed() -> None:
+    a_primary = _make_article("openai", "PRIMARY", "https://openai.com/real")
+    digest = DigestOutput(
+        topics=[
+            TopicSynthesis(
+                topic_headline_pl="Wątek wyłącznie z halucynacjami",
+                facts=[
+                    CitedPoint(
+                        text="Zmyślony fakt.",
+                        source_url="https://fake.example.com/1",
+                        source_name="Fake",
+                    )
+                ],
+                reality_check=[
+                    CitedPoint(
+                        text="Zmyślona krytyka.",
+                        source_url="https://fake.example.com/2",
+                        source_name="Fake",
+                    )
+                ],
+                quotes=[
+                    CitedPoint(
+                        text="Zmyślony cytat.",
+                        source_url="https://fake.example.com/3",
+                        source_name="Fake",
+                    )
+                ],
+                coverage_status="FULL_TEXT",
+            ),
+            TopicSynthesis(
+                topic_headline_pl="Poprawny wątek",
+                facts=[
+                    CitedPoint(
+                        text="Prawdziwy fakt.",
+                        source_url=a_primary.url,
+                        source_name=a_primary.source_name,
+                    )
+                ],
+                coverage_status="FULL_TEXT",
+            ),
+        ]
+    )
+    res = validate_digest(digest, [a_primary])
+    assert not res.is_valid
+    assert len(res.digest.topics) == 1
+    assert res.digest.topics[0].topic_headline_pl == "Poprawny wątek"
+    assert any(i.code == "TOPIC_NO_VERIFIED_SOURCES" for i in res.issues)

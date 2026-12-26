@@ -9,6 +9,7 @@ from src.models import (
     DigestOutput,
     SecondarySource,
     SourceVerification,
+    TopicSynthesis,
     ValidationIssue,
     ValidationResult,
 )
@@ -139,6 +140,7 @@ def validate_digest(
         )
         cleaned.topics = cleaned.topics[:max_topics]
 
+    kept_topics: list[TopicSynthesis] = []
     for idx, topic in enumerate(cleaned.topics):
         matched_articles: list[Article] = []
 
@@ -216,6 +218,20 @@ def validate_digest(
                 matched_articles.append(art)
             topic.quotes = valid_quotes
 
+        if not matched_articles:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="TOPIC_NO_VERIFIED_SOURCES",
+                    message=(
+                        f"Wątek {idx}: brak zweryfikowanych źródeł po filtracji "
+                        "— usunięto wątek z wydania."
+                    ),
+                    topic_index=idx,
+                )
+            )
+            continue
+
         expected_verification = compute_source_verification(matched_articles)
         if topic.source_verification != expected_verification:
             issues.append(
@@ -267,6 +283,9 @@ def validate_digest(
             topic.whats_new_pl = None
         if topic.whats_new_pl:
             _check_microcopy(topic.whats_new_pl, idx, issues)
+        kept_topics.append(topic)
+
+    cleaned.topics = kept_topics
 
     if len(cleaned.secondary_topics) > max_secondary_topics:
         issues.append(
