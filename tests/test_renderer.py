@@ -235,8 +235,12 @@ def test_audhd_hci_invariants_in_rendered_html() -> None:
     assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
     assert "prefers-reduced-motion" in css
     assert "line-height: 1.6" in css
-    assert "font-size: 23px;" in css
-    assert "Plus Jakarta Sans" in css
+    assert "font-size: 100%;" in css
+    assert "font-size: 1.125rem;" in css
+    assert "font-size: 23px;" not in css
+    assert "Plus Jakarta Sans" not in css
+    assert "fonts.googleapis.com" not in rendered
+    assert "Google Sans" in css
 
     for summary in re.findall(r"<summary>(.*?)</summary>", rendered, flags=re.DOTALL | re.IGNORECASE):
         assert re.search(r"<h[23]\b", summary, flags=re.IGNORECASE) is None
@@ -595,6 +599,12 @@ def test_archive_index_empty_state_audhd(tmp_path: Path) -> None:
     assert "#1F2428" in css
     assert re.search(r"#(?:fff(?:fff)?|000(?:000)?)\b", css, flags=re.IGNORECASE) is None
     assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
+    assert "font-size: 100%;" in css
+    assert "font-size: 1.125rem;" in css
+    assert "font-size: 23px;" not in css
+    assert "Plus Jakarta Sans" not in css
+    assert "fonts.googleapis.com" not in content
+    assert "Google Sans" in css
     assert "Brak zapisanych wydań w tym katalogu." in content
     assert "Zapisane wydania: 0" in content
     assert "!" not in _extract_visible_body_text(content)
