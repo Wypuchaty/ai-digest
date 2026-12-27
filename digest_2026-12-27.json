@@ -1,0 +1,685 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-27T11:37:44.239938Z",
+  "window_hours": 168,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.8-flash",
+  "input_article_count": 66,
+  "selected_cluster_count": 7,
+  "is_valid": true,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "SOURCE_VERIFICATION_ADJUSTED",
+      "message": "Wątek 2: skorygowano source_verification z VERIFIED_MULTI na VENDOR_ONLY.",
+      "topic_index": 2
+    },
+    {
+      "severity": "warning",
+      "code": "SOURCE_VERIFICATION_ADJUSTED",
+      "message": "Wątek 3: skorygowano source_verification z VERIFIED_MULTI na VENDOR_ONLY.",
+      "topic_index": 3
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek 4: wykryto słowo ALL CAPS (SKILL) w tekście (zasada AuDHD).",
+      "topic_index": 4
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek 4: wykryto słowo ALL CAPS (SKILL) w tekście (zasada AuDHD).",
+      "topic_index": 4
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek 4: wykryto słowo ALL CAPS (SKILL) w tekście (zasada AuDHD).",
+      "topic_index": 4
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek 4: wykryto słowo ALL CAPS (SKILL) w tekście (zasada AuDHD).",
+      "topic_index": 4
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek 4: wykryto słowo ALL CAPS (SKILL) w tekście (zasada AuDHD).",
+      "topic_index": 4
+    },
+    {
+      "severity": "warning",
+      "code": "SOURCE_VERIFICATION_ADJUSTED",
+      "message": "Wątek 5: skorygowano source_verification z VERIFIED_MULTI na COMMENTARY_ONLY.",
+      "topic_index": 5
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek 5: wykryto słowo ALL CAPS (OVERWATCH) w tekście (zasada AuDHD).",
+      "topic_index": 5
+    },
+    {
+      "severity": "warning",
+      "code": "SOURCE_VERIFICATION_ADJUSTED",
+      "message": "Wątek 6: skorygowano source_verification z VERIFIED_MULTI na COMMENTARY_ONLY.",
+      "topic_index": 6
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "huggingface_blog",
+      "name": "Hugging Face Blog",
+      "role": "PRIMARY",
+      "language": "en",
+      "rss_url": "https://huggingface.co/blog/feed.xml",
+      "http_status": 200,
+      "total_entries": 100,
+      "recent_count": 2,
+      "avg_chars": 0,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "deepmind_blog",
+      "name": "Google DeepMind Blog",
+      "role": "PRIMARY",
+      "language": "en",
+      "rss_url": "https://deepmind.google/blog/rss.xml",
+      "http_status": 200,
+      "total_entries": 100,
+      "recent_count": 1,
+      "avg_chars": 61,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "google_developers_blog",
+      "name": "Google Developers Blog",
+      "role": "PRIMARY",
+      "language": "en",
+      "rss_url": "https://developers.googleblog.com/rss/",
+      "http_status": 200,
+      "total_entries": 20,
+      "recent_count": 5,
+      "avg_chars": 382,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "openai_news",
+      "name": "OpenAI News",
+      "role": "PRIMARY",
+      "language": "en",
+      "rss_url": "https://openai.com/news/rss.xml",
+      "http_status": 200,
+      "total_entries": 1492,
+      "recent_count": 10,
+      "avg_chars": 152,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "anthropic_engineering",
+      "name": "Anthropic Engineering",
+      "role": "PRIMARY",
+      "language": "en",
+      "rss_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/refs/heads/main/feeds/feed_anthropic_engineering.xml",
+      "http_status": 200,
+      "total_entries": 30,
+      "recent_count": 0,
+      "avg_chars": 138,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "github_ai",
+      "name": "GitHub Blog — AI & ML",
+      "role": "PRIMARY",
+      "language": "en",
+      "rss_url": "https://github.blog/ai-and-ml/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "recent_count": 3,
+      "avg_chars": 12024,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "simon_willison",
+      "name": "Simon Willison's Weblog",
+      "role": "INDEPENDENT",
+      "language": "en",
+      "rss_url": "https://simonwillison.net/atom/everything/",
+      "http_status": 200,
+      "total_entries": 30,
+      "recent_count": 16,
+      "avg_chars": 684,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "interconnects",
+      "name": "Interconnects (Nathan Lambert)",
+      "role": "INDEPENDENT",
+      "language": "en",
+      "rss_url": "https://www.interconnects.ai/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "recent_count": 0,
+      "avg_chars": 15619,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "ahead_of_ai",
+      "name": "Ahead of AI (Sebastian Raschka)",
+      "role": "INDEPENDENT",
+      "language": "en",
+      "rss_url": "https://magazine.sebastianraschka.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "recent_count": 2,
+      "avg_chars": 25789,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "latent_space",
+      "name": "Latent Space",
+      "role": "INDEPENDENT",
+      "language": "en",
+      "rss_url": "https://www.latent.space/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "recent_count": 8,
+      "avg_chars": 34064,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "eugene_yan",
+      "name": "Eugene Yan",
+      "role": "INDEPENDENT",
+      "language": "en",
+      "rss_url": "https://eugeneyan.com/rss.xml",
+      "http_status": 200,
+      "total_entries": 217,
+      "recent_count": 1,
+      "avg_chars": 76,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "rewolucjaai_pl",
+      "name": "Rewolucja AI (PL)",
+      "role": "INDEPENDENT",
+      "language": "pl",
+      "rss_url": "https://rewolucjaai.com/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "recent_count": 1,
+      "avg_chars": 8851,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "justgeek_it_ai_pl",
+      "name": "Just Geek IT — AI (PL)",
+      "role": "INDEPENDENT",
+      "language": "pl",
+      "rss_url": "https://geek.justjoin.it/category/ai/feed/",
+      "http_status": 200,
+      "total_entries": 18,
+      "recent_count": 0,
+      "avg_chars": 9693,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "ai_snake_oil",
+      "name": "AI Snake Oil",
+      "role": "SKEPTIC",
+      "language": "en",
+      "rss_url": "https://www.aisnakeoil.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "recent_count": 0,
+      "avg_chars": 32186,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "mit_tech_review_ai",
+      "name": "MIT Technology Review — AI",
+      "role": "SKEPTIC",
+      "language": "en",
+      "rss_url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "http_status": 200,
+      "total_entries": 10,
+      "recent_count": 5,
+      "avg_chars": 10244,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "ars_technica_ai",
+      "name": "Ars Technica — AI",
+      "role": "SKEPTIC",
+      "language": "en",
+      "rss_url": "https://arstechnica.com/ai/feed/",
+      "http_status": 200,
+      "total_entries": 20,
+      "recent_count": 8,
+      "avg_chars": 900,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "ieee_spectrum_ai",
+      "name": "IEEE Spectrum — AI",
+      "role": "SKEPTIC",
+      "language": "en",
+      "rss_url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+      "http_status": 200,
+      "total_entries": 30,
+      "recent_count": 4,
+      "avg_chars": 8032,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "the_register_ai",
+      "name": "The Register — AI & ML",
+      "role": "SKEPTIC",
+      "language": "en",
+      "rss_url": "https://www.theregister.com/software/ai_ml/headlines.atom",
+      "http_status": 403,
+      "total_entries": 0,
+      "recent_count": 0,
+      "avg_chars": 0,
+      "coverage_status": "ERROR",
+      "error": "HTTP 403"
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Premiera modeli Claude Opus 5.6 oraz Claude Sonnet 5.6 od Anthropic",
+        "summary_pl": "Firma Anthropic udostępniła nowe modele Claude Opus 5.6 oraz Sonnet 5.6, które zachowują dotychczasowe cenniki i oferują okno kontekstowe o wielkości miliona tokenów przy znacznym spadku kosztu wykonania zadań. Wersja Opus 5.6 zajęła pierwsze miejsce w indeksie Artificial Analysis, jednak premierzie towarzyszą kontrowersje wokół nowych ograniczeń pretreningu oraz rygorystycznych reguł bezpieczeństwa.",
+        "category": "MODELE",
+        "evidence_tier": "SHIPPED",
+        "source_verification": "VERIFIED_MULTI",
+        "facts": [
+          {
+            "text": "Modele Claude Opus 5.6 oraz Sonnet 5.6 obsługują okno kontekstowe o wielkości 1 miliona tokenów, do 128 tysięcy tokenów wyjściowych oraz oferują pięć poziomów wysiłku rozumowania.",
+            "source_url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+            "source_name": "Latent Space"
+          },
+          {
+            "text": "Model Opus 5.6 zajął pierwsze miejsce w indeksie Artificial Analysis z wynikiem 65 punktów, a jego koszty przy dopasowanej inteligencji są kilkukrotnie niższe niż w przypadku poprzedniej generacji.",
+            "source_url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+            "source_name": "Simon Willison's Weblog"
+          },
+          {
+            "text": "Wraz z nowymi modelami wdrożono obowiązkowe 30-dniowe przechowywanie promptów i odpowiedzi dla Opus 5.6 oraz usunięto gwarancje ścisłego dopasowania wyjścia strukturalnego do schematu JSON w API.",
+            "source_url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+            "source_name": "Latent Space"
+          }
+        ],
+        "reality_check": [
+          {
+            "text": "Model Opus 5.6 wykazuje nadmierną ostrożność wobec reguł i filtrów bezpieczeństwa, co zdaniem pracowników Anthropic stanowi istotną barierę dla wewnętrznej produktywności i prowadzi do odrzucania kluczowych zadań badawczych.",
+            "source_url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+            "source_name": "Simon Willison's Weblog"
+          },
+          {
+            "text": "Nowe ograniczenia polityki API blokują zewnętrzne badania nad pretreningiem modeli językowych, co wywołało krytykę ze strony niezależnych inżynierów i bojkot części społeczności deweloperskiej.",
+            "source_url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+            "source_name": "Simon Willison's Weblog"
+          }
+        ],
+        "practical_takeaway_pl": "Nowe modele obniżają koszty trudnych zadań analitycznych i kodowania przy zachowaniu dawnych stawek tokenowych, lecz zmiany w polityce API oraz brak gwarancji struktur JSON wymagają dostosowania istniejących systemów produkcyjnych.",
+        "quotes": [
+          {
+            "text": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails.",
+            "source_url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+            "source_name": "Simon Willison's Weblog"
+          },
+          {
+            "text": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2",
+            "source_url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+            "source_name": "Simon Willison's Weblog"
+          }
+        ],
+        "timeline": [
+          "21 grudnia 2026 roku Anthropic oficjalnie udostępniło modele Claude Opus 5.6 oraz Claude Sonnet 5.6 wraz z nowymi restrykcjami dotyczącymi pretreningu.",
+          "W dniach następujących po premierze społeczność deweloperska zgłosiła problemy z nadmiernymi odmowami modeli oraz opublikowała alternatywne licencje typu MIT + NO CLAUDE."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wątek stanowi kontynuację informacji o premierze modeli z 26 grudnia, rozszerzając dane o szczegóły techniczne, koszty, wyniki benchmarków oraz reakcje społeczności.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Nowe funkcje i modele w ekosystemie OpenAI GPT-6.3 Astra oraz Daybreak",
+        "summary_pl": "Firma OpenAI rozbudowała ekosystem o model GPT-6.3 Astra z nowymi funkcjami dla sektora finansowego, a także zaprezentowała model GPT-6.2 Cyber do badań nad cyberbezpieczeństwem. Nowe narzędzia obejmują m.in. trwający dłużej tryb persistent mode dla agentów oraz zoptymalizowane przeszukiwanie dokumentacji finansowej.",
+        "category": "MODELE",
+        "evidence_tier": "SHIPPED",
+        "source_verification": "VERIFIED_MULTI",
+        "facts": [
+          {
+            "text": "Model GPT-6.3 Astra osiągnął wynik 50.9% w testach na 56 wewnętrznych zadaniach bankowości inwestycyjnej przy około 70% niższym koszcie na zadanie w porównaniu do Claude Fable 5.2.",
+            "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+            "source_name": "OpenAI News"
+          },
+          {
+            "text": "Platforma Hebbia odnotowała, że z modelem GPT-6.3 Astra agenci osiągają poprawne odpowiedzi w o 40% mniejszej liczbie kroków niż we wcześniejszych wersjach.",
+            "source_url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+            "source_name": "OpenAI News"
+          },
+          {
+            "text": "Model GPT-6.2 Cyber uzyskał arbitralne wykonanie kodu w 82.7% przypadków na platformie ExploitBench Plus, przewyższając modele konkurencyjne.",
+            "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+            "source_name": "OpenAI News"
+          },
+          {
+            "text": "Nowy tryb persistent mode w GPT-6.3 Astra pozwala pojedynczym zadaniom agenta pracować samodzielnie przez wiele godzin w obrębie jednej ciągłej tury.",
+            "source_url": "https://latent.space/p/openai-agentic-modes/",
+            "source_name": "Latent Space"
+          }
+        ],
+        "reality_check": [
+          {
+            "text": "Funkcja Skydive wymaga strumieniowania na żywo obrazu pulpitu, co wiąże się z istotnymi ograniczeniami prywatności oraz wysokim zużyciem tokenów.",
+            "source_url": "https://latent.space/p/openai-agentic-modes/",
+            "source_name": "Latent Space"
+          }
+        ],
+        "practical_takeaway_pl": "Wprowadzenie trybu persistent mode w GPT-6.3 Astra umożliwia długotrwałe, zautomatyzowane wykonywanie złożonych zadań programistycznych i audytów kodu w ramach jednej tury.",
+        "quotes": [
+          {
+            "text": "GPT-6.3 Astra was more decisive and required fewer turns to arrive at the right answers.",
+            "source_url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+            "source_name": "OpenAI News"
+          }
+        ],
+        "timeline": [
+          "Wydano model GPT-6.3 Astra wraz z uaktualnionymi narzędziami dla sektora finansowego.",
+          "Zaprezentowano model GPT-6.2 Cyber oraz wyspecjalizowane modele cybernetyczne w ramach platformy Daybreak.",
+          "Udostępniono funkcję persistent mode oraz narzędzie Skydive dla przepływów synchronicznych."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Rozwinięto wątek o szczegółowe parametry wydajnościowe modeli GPT-6.3 Astra i GPT-6.2 Cyber oraz praktyczne zastosowania trybu persistent mode.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Optymalizacja inferencji i wydajności modeli hybrydowych MoE na układach TPU",
+        "summary_pl": "Google DeepMind oraz Google Developers opublikowały szczegóły techniczne dotyczące skalowania modeli hybrydowych GLM-5.3-Flash na układach Ironwood TPU przy użyciu SGLang-TorchTPU oraz dostrajania modelu Gemma 4 31B z użyciem wzmocnienia RL i frameworka Tunix. Wdrożone optymalizacji kerneli oraz nagród GRPO obniżyły opóźnienia i zużycie tokenów przy jednoczesnym wzroście dokładności.",
+        "category": "MODELE",
+        "evidence_tier": "SHIPPED",
+        "source_verification": "VENDOR_ONLY",
+        "facts": [
+          {
+            "text": "Disaggregated serving modelu GLM-5.3-Flash na Ironwood TPU z układem 1P2D osiąga 45,481 tokenów na sekundę z chipa przy opóźnieniu p90 wynoszącym 71.6 dla zadań kodowania agentowego.",
+            "source_url": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+            "source_name": "Google Developers Blog"
+          },
+          {
+            "text": "Zastosowanie fuzowanego kernela Pallas MoE w pętli pozwala na uzyskanie przyspieszenia od 1.8x do 2.0x w stosunku do standardowego grouped matmul.",
+            "source_url": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+            "source_name": "Google Developers Blog"
+          },
+          {
+            "text": "Dostrojenie RL (GRPO) modelu Gemma 4 31B z użyciem Tunix na Cloud TPU v6e zmniejszyło średnią liczbę tokenów myślenia o 44.4% oraz obniżyło opóźnienie wieloturowe o 26.4%.",
+            "source_url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+            "source_name": "Google Developers Blog"
+          }
+        ],
+        "reality_check": [
+          {
+            "text": "Większe eksperty przy wyższych ustawieniach EP zużywają zbyt dużo pamięci VMEM, co wymusza automatyczne ograniczanie głębokości pierścienia przez heurystykę runtime.",
+            "source_url": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+            "source_name": "Google Developers Blog"
+          },
+          {
+            "text": "Zastosowanie naiwnej kary za długość w procesie RL prowadziło do sytuacji, w której model handlował dokładnością na rzecz zwięzłości.",
+            "source_url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+            "source_name": "Google Developers Blog"
+          }
+        ],
+        "practical_takeaway_pl": "Wykorzystanie zfuzowanych kerneli na układach TPU oraz precyzyjnie zaprojektowanych nagród w uczeniu ze wzmocnieniem pozwala drastycznie obniżyć koszty generacji i opóźnienia w systemach agentowych.",
+        "quotes": [
+          {
+            "text": "Across 1-hour steady-state benchmarks on a 1M-context agentic coding workload, disaggregated serving on Ironwood TPU reaches 45,481 tok/s/chip at 71.6 p90 interactivity on 1P2D.",
+            "source_url": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+            "source_name": "Google Developers Blog"
+          },
+          {
+            "text": "Cut mean thinking tokens by 44.4% across both benchmarks, which can lower decode overhead and serving cost.",
+            "source_url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+            "source_name": "Google Developers Blog"
+          }
+        ],
+        "timeline": [
+          "Publikacja technicznych szczegółów serwowania modeli hybrydowych MoE GLM-5.3-Flash na Ironwood TPU.",
+          "Wdrożenie metodologii uczenia ze wzmocnieniem RLFT z użyciem Tunix i GRPO dla modelu Gemma 4 na procesorach TPU v6e."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wątek stanowi bezpośrednią kontynuację wcześniejszych raportów o optymalizacji modeli GLM i Gemma na układach TPU.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Architektura agentów, protokół MCP oraz nadzór bezpieczeństwa w czasie rzeczywistym w ekosystemie Google",
+        "summary_pl": "Google DeepMind przedstawiło wbudowany system nadzoru bezpieczeństwa dla agentów AI, który inspekcjonuje działania w czasie rzeczywistym i obniża liczbę udanych ataków typu prompt injection. Równolegle Google zaprezentowało platformę łańcucha dostaw opartą na Agent Development Kit oraz protokole Model Context Protocol, a także opisało wzorce samoewoluującej sztucznej inteligencji.",
+        "category": "BEZPIECZENSTWO_I_PRAWO",
+        "evidence_tier": "SHIPPED",
+        "source_verification": "VENDOR_ONLY",
+        "facts": [
+          {
+            "text": "Wbudowany agent nadzoru bezpieczeństwa Google DeepMind blokuje zagrożenia automatycznie i obsługuje dziesiątki milionów wewnętrznych akcji programistów Google, a także trafia do aplikacji Gemini i trybu Auto w systemie Google Antigravity.",
+            "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "source_name": "Google DeepMind Blog"
+          },
+          {
+            "text": "Wewnętrzna platforma łańcucha dostaw Google wykorzystuje zestaw narzędzi Agent Development Kit, Gemini 4 Hydrogen, BigQuery, Spanner oraz protokół Model Context Protocol do zarządzania danymi z ponad stu źródeł.",
+            "source_url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+            "source_name": "Google Developers Blog"
+          },
+          {
+            "text": "Wzorzec samoewolucji wykorzystuje oddzielenie agenta wykonawczego od pętli offline, która ocenia warianty kodu i instrukcji w sandboksach Harbor na podstawie deterministycznych weryfikatorów.",
+            "source_url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+            "source_name": "Google Developers Blog"
+          }
+        ],
+        "reality_check": [
+          {
+            "text": "Żaden pojedynczy mechanizm ochronny nie eliminuje wszystkich ataków, a wzmacnianie zabezpieczeń pozostaje aktywnym obszarem badań.",
+            "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "source_name": "Google DeepMind Blog"
+          }
+        ],
+        "practical_takeaway_pl": "Zastosowanie hybrydowego nadzoru w czasie rzeczywistym oraz zautomatyzowanych pętli ewaluacyjnych pozwala ograniczyć skutki złośliwych instrukcji bez blokowania większości legalnych zadań operacyjnych.",
+        "quotes": [
+          {
+            "text": "Our security oversight agent is an active defense that governs what an autonomous agent does before it acts—inspecting real actions across multi-step workflows rather than just checking prompts and outputs.",
+            "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "source_name": "Google DeepMind Blog"
+          }
+        ],
+        "timeline": [
+          "Google DeepMind udostępniło białą księgę oraz ocenę skuteczności agenta nadzoru bezpieczeństwa.",
+          "Google opublikowało wzorce budowy platform łańcucha dostaw z wykorzystaniem ADK i Remote MCP.",
+          "Wprowadzono zestaw sześciu wzorców architektonicznych dla systemów samoewoluujących w środowiskach produkcyjnych."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wątek stanowi kontynuację tematów dotyczących nadzoru nad agentami oraz platform opartych na protokole MCP i zestawie ADK.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Ewolucja agenta analitycznego Qubot oraz praktyczne wykorzystanie umiejętności Copilota w GitHubie",
+        "summary_pl": "GitHub opisał mechanizmy dwóch automatycznych pętli uczenia dla wewnętrznego agenta analitycznego Qubot, które analizują historię zapytań oraz logi sesji, podnosząc dokładność odpowiedzi na trudne pytania o około dwadzieścia punktów procentowych. Przedstawiono również przykłady codziennego wykorzystania niestandardowych umiejętności Copilota opartego na plikach SKILL.md przez pracowników firmy.",
+        "category": "NARZEDZIA",
+        "evidence_tier": "SHIPPED",
+        "source_verification": "VENDOR_ONLY",
+        "facts": [
+          {
+            "text": "Wdrożona nocna automatyzacja filtruje i normalizuje surową historię zapytań z okna retrospektywnego, tworząc przeszukiwalną bibliotekę opisującą intencje analityczne zapytań.",
+            "source_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+            "source_name": "GitHub Blog — AI & ML"
+          },
+          {
+            "text": "Tygodniowy proces automatyzacji analizuje logi sesji agenta Qubot pod kątem powtarzalnych błędów i otwiera automatyczne żądania pull request z poprawkami instrukcji lub katalogu danych.",
+            "source_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+            "source_name": "GitHub Blog — AI & ML"
+          },
+          {
+            "text": "Umiejętności agenta Copilot są definiowane za pomocą folderu zawierającego plik SKILL.md, który określa dla modelu zasady działania, instrukcje oraz sposób reagowania na zadania.",
+            "source_url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+            "source_name": "GitHub Blog — AI & ML"
+          }
+        ],
+        "reality_check": [
+          {
+            "text": "Przetwarzanie pełnej historii zapytań bez filtracji generowałoby zbyt wysokie koszty tokenów, niepotrzebny szum oraz mogłoby dezinformować agenta.",
+            "source_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+            "source_name": "GitHub Blog — AI & ML"
+          }
+        ],
+        "practical_takeaway_pl": "Automatyczne pętle uczenia pozwalają agentom analitycznym lepiej wykorzystywać wcześniejsze wzorce zapytań, a niestandardowe pliki SKILL.md ułatwiają zespołom standaryzację powtarzalnych zadań programistycznych i dokumentacyjnych.",
+        "quotes": [
+          {
+            "text": "What if your data analytics agent can learn in between requests?",
+            "source_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+            "source_name": "GitHub Blog — AI & ML"
+          },
+          {
+            "text": "An agent skill is a folder with a SKILL.md file that tells Copilot when and how to do a task.",
+            "source_url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+            "source_name": "GitHub Blog — AI & ML"
+          }
+        ],
+        "timeline": [
+          "Zbudowanie początkowej wersji agenta analitycznego Qubot z opartą na katalogu warstwą kontekstu.",
+          "Wdrożenie nocnej automatyzacji filtrującej historię zapytań oraz tygodniowej analizy logów sesji.",
+          "Publikacja przykładów wykorzystania dedykowanych umiejętności Copilota opartych na plikach SKILL.md."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "GitHub szczegółowo opisuje mechanizmy techniczne stojące za pętlami uczenia agenta Qubot oraz praktyczne schematy tworzenia umiejętności Copilota.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Zaostrzenie przepisów eksportu chipów sztucznej inteligencji przez Kongres USA oraz reakcja Chin",
+        "summary_pl": "Kongres USA jednogłośnie przyjął pakiet ustaw dotyczących kontroli eksportu chipów sztucznej inteligencji, co zagraża dotychczasowemu rozejmowi handlowemu z Chinami. Nowe przepisy obejmują między innymi wymóg licencjonowania zaawansowanych układów, instalowanie technologii śledzenia w chipach firm takich jak NVIDIA oraz presję na sojuszników w celu dostosowania polityki eksportowej. W odpowiedzi Chiny mogą wdrożyć zakaz eksportu metali ziem rzadkich, co grozi pogłębieniem kryzysu w łańcuchach dostaw w 2027 roku.",
+        "category": "BEZPIECZENSTWO_I_PRAWO",
+        "evidence_tier": "SHIPPED",
+        "source_verification": "COMMENTARY_ONLY",
+        "facts": [
+          {
+            "text": "Izba Reprezentantów USA przegłosowała pakiet trzech ustaw łączonych wynikiem 331 do 0, wprowadzając jedne z najostrzejszych kontroli eksportowych w historii.",
+            "source_url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+            "source_name": "Ars Technica — AI"
+          },
+          {
+            "text": "Pakiet zawiera ustawę AI OVERWATCH Act wymaganą do uzyskania licencji na eksport zaawansowanych procesorów AI do Chin oraz Chip Security Act zobowiązujący firmy do montowania technologii śledzenia lokalizacji chipów.",
+            "source_url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+            "source_name": "Ars Technica — AI"
+          },
+          {
+            "text": "Chiny odpowiadają za 91 procent globalnej produkcji rafinowanych metali ziem rzadkich wykorzystywanych w magnesach w 2024 roku i mogą wstrzymać ich eksport w ramach retanlii.",
+            "source_url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+            "source_name": "Ars Technica — AI"
+          }
+        ],
+        "reality_check": [
+          {
+            "text": "Eksperci i analityki rynkowe ostrzegają, że zaostrzenie przepisów może doprowadzić do nasilenia kryzysu dostępności chipów w 2027 roku, opóźniając dostawy powszechnych produktów konsumenckich.",
+            "source_url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+            "source_name": "Ars Technica — AI"
+          },
+          {
+            "text": "Prezydent Donald Trump ostrzegł przed ryzykiem wywołania handlowej wojny na dużą skalę, choć Kongres posiada wystarczające poparcie, aby odrzucić ewentualne weto.",
+            "source_url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+            "source_name": "Ars Technica — AI"
+          }
+        ],
+        "practical_takeaway_pl": "Firmy technologiczne zależne od globalnego łańcucha dostaw półprzewodników i metali ziem rzadkich muszą przygotować się na opóźnienia w dostawach podzespołów w 2027 roku oraz restrykcyjne wymogi śledzenia komponentów.",
+        "quotes": [
+          {
+            "text": "the strongest package of export controls of all time",
+            "source_url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+            "source_name": "Ars Technica — AI"
+          }
+        ],
+        "timeline": [
+          "Prezydent Donald Trump i prezydent Chin Xi Jinping spotkali się cztery razy, utrzymując rozejm handlowy oparty na braku nowych restrykcji technologicznych w zamian za dostawy surowców.",
+          "Kongres USA przyjął jednogłośnie połączony pakiet ustaw wprowadzający rygorystyczne kontrole eksportu chipów sztucznej inteligencji.",
+          "Władze w Pekinie rozważają zaostrzenie ograniczeń eksportowych na metale ziem rzadkich w odpowiedzi na amerykańskie regulacje."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Alternatywne podejścia sprzętowe i technologiczne do chłodzenia, obliczeń analogowych oraz modeli hybrydowych",
+        "summary_pl": "Przegląd techniczny IEEE Spectrum omawia alternatywne rozwiązania sprzętowe mające na celu radzenie sobie z rosnącym zapotrzebowaniem na energię w centrach danych. Obejmuje to układy analogowe i hybrydowe do obsługi modeli językowych, precyzyjne mikroprzepływowe chłodzenie bezpośrednio na chipie oraz rozwój hybrydowych modeli stanów przestrzennych stanowiących alternatywę dla klasycznych transformerów.",
+        "category": "BADANIA",
+        "evidence_tier": "ANALYSIS",
+        "source_verification": "COMMENTARY_ONLY",
+        "facts": [
+          {
+            "text": "W 2027 roku firma Mythic AI planuje wprowadzić urządzenie Vanguard wykonujące obliczenia analogowe, co ma pozwolić na uruchamianie dużych modeli językowych przy ułamku mocy tradycyjnych systemów.",
+            "source_url": "https://spectrum.ieee.org/analog-ai-chips",
+            "source_name": "IEEE Spectrum — AI"
+          },
+          {
+            "text": "Chłodzenie centrów danych odpowiada za maksymalnie 40 procent całkowitego zużycia energii, a rosnące gęstości mocy procesorów zmuszają inżynierów do wdrażania chłodzenia cieczą bezpośrednio na chipie (D2C).",
+            "source_url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
+            "source_name": "IEEE Spectrum — AI"
+          },
+          {
+            "text": "Modele stanów przestrzennych (SSM), takie jak Mamba, utrzymują stałą wielkość pamięci w każdej warstwie, dzięki czemu koszty obliczeniowe przetwarzania sekwencji rosną liniowo, a nie kwadratowo jak w tradycyjnych transformerach.",
+            "source_url": "https://spectrum.ieee.org/recurrent-neural-network",
+            "source_name": "IEEE Spectrum — AI"
+          }
+        ],
+        "reality_check": [
+          {
+            "text": "Tradycyjne pamięci analogowe charakteryzują się mniejszą dokładnością i są bardziej podatne na wahania napięcia, temperatury oraz błędy produkcyjne, co w przeszłości ograniczało ich zastosowanie do mniejszych modeli na brzegach sieci.",
+            "source_url": "https://spectrum.ieee.org/analog-ai-chips",
+            "source_name": "IEEE Spectrum — AI"
+          },
+          {
+            "text": "Wczesne modele SSM, takie jak S4 z 2021 roku, traktowały każdy token z równą wagą podczas aktualizacji stanu, co negatywnie wpływało na ich dokładność w zadaniach językowych.",
+            "source_url": "https://spectrum.ieee.org/recurrent-neural-network",
+            "source_name": "IEEE Spectrum — AI"
+          }
+        ],
+        "practical_takeaway_pl": "Wprowadzanie układów hybrydowo-analogowych oraz modeli SSM o liniowej skalowalności może w najbliższych latach istotnie zmniejszyć ograniczenia energetyczne i pamięciowe w infrastrukturze sztucznej inteligencji.",
+        "quotes": [
+          {
+            "text": "The industry is at a point right now where power efficiency across the board is the binding constraint",
+            "source_url": "https://spectrum.ieee.org/analog-ai-chips",
+            "source_name": "IEEE Spectrum — AI"
+          },
+          {
+            "text": "I predict that more and more frontier or near-frontier models will become hybrids",
+            "source_url": "https://spectrum.ieee.org/recurrent-neural-network",
+            "source_name": "IEEE Spectrum — AI"
+          }
+        ],
+        "timeline": [
+          "2017: Wydanie pracy o transformerach, które wyparły metody rekurencyjne w przetwarzaniu sekwencji danych.",
+          "2021: Stworzenie strukturalnego modelu sekwencji stanów przestrzennych S4 przez grupę badawczą.",
+          "2027: Zapowiadana premiera układu analogowego Vanguard od Mythic AI dedykowanego obciążeniom dużych modeli językowych."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": []
+  }
+}

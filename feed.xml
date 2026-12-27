@@ -6,7 +6,20 @@
     <description>Anty-hajpowy tygodnik wiedzy o AI w standardzie AuDHD.</description>
     <language>pl</language>
     <atom:link href="https://wypuchaty.github.io/ai-digest/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 26 Dec 2026 06:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 06:30:00 +0000</lastBuildDate>
+    <item>
+      <title>AI Digest — 2026-12-27</title>
+      <link>https://wypuchaty.github.io/ai-digest/digest_2026-12-27.html</link>
+      <guid isPermaLink="true">https://wypuchaty.github.io/ai-digest/digest_2026-12-27.html</guid>
+      <pubDate>Sun, 27 Dec 2026 11:37:44 +0000</pubDate>
+      <description>• Premiera modeli Claude Opus 5.6 oraz Claude Sonnet 5.6 od Anthropic: Firma Anthropic udostępniła nowe modele Claude Opus 5.6 oraz Sonnet 5.6, które zachowują dotychczasowe cenniki i oferują okno kontekstowe o wielkości miliona tokenów przy znacznym spadku kosztu wykonania zadań. Wersja Op
+• Nowe funkcje i modele w ekosystemie OpenAI GPT-6.3 Astra oraz Daybreak: Firma OpenAI rozbudowała ekosystem o model GPT-6.3 Astra z nowymi funkcjami dla sektora finansowego, a także zaprezentowała model GPT-6.2 Cyber do badań nad cyberbezpieczeństwem. Nowe narzędzia obejmują m.in. trwający dł
+• Optymalizacja inferencji i wydajności modeli hybrydowych MoE na układach TPU: Google DeepMind oraz Google Developers opublikowały szczegóły techniczne dotyczące skalowania modeli hybrydowych GLM-5.3-Flash na układach Ironwood TPU przy użyciu SGLang-TorchTPU oraz dostrajania modelu Gemma 4 31B z uż
+• Architektura agentów, protokół MCP oraz nadzór bezpieczeństwa w czasie rzeczywistym w ekosystemie Google: Google DeepMind przedstawiło wbudowany system nadzoru bezpieczeństwa dla agentów AI, który inspekcjonuje działania w czasie rzeczywistym i obniża liczbę udanych ataków typu prompt injection. Równolegle Google zaprezentow
+• Ewolucja agenta analitycznego Qubot oraz praktyczne wykorzystanie umiejętności Copilota w GitHubie: GitHub opisał mechanizmy dwóch automatycznych pętli uczenia dla wewnętrznego agenta analitycznego Qubot, które analizują historię zapytań oraz logi sesji, podnosząc dokładność odpowiedzi na trudne pytania o około dwadzie
+• Zaostrzenie przepisów eksportu chipów sztucznej inteligencji przez Kongres USA oraz reakcja Chin: Kongres USA jednogłośnie przyjął pakiet ustaw dotyczących kontroli eksportu chipów sztucznej inteligencji, co zagraża dotychczasowemu rozejmowi handlowemu z Chinami. Nowe przepisy obejmują między innymi wymóg licencjonow
+• Alternatywne podejścia sprzętowe i technologiczne do chłodzenia, obliczeń analogowych oraz modeli hybrydowych: Przegląd techniczny IEEE Spectrum omawia alternatywne rozwiązania sprzętowe mające na celu radzenie sobie z rosnącym zapotrzebowaniem na energię w centrach danych. Obejmuje to układy analogowe i hybrydowe do obsługi mode</description>
+    </item>
     <item>
       <title>AI Digest — 2026-12-26</title>
       <link>https://wypuchaty.github.io/ai-digest/digest_2026-12-26.html</link>
