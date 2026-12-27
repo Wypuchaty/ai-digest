@@ -40,13 +40,10 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <title>AI Digest — Archiwum wydań</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="(min-width: 900px)">
   <style>
     :root {
       color-scheme: light dark;
-      --font-sans: "Plus Jakarta Sans", "Google Sans", "Google Sans Text", Inter, system-ui, Roboto, sans-serif;
+      --font-sans: "Google Sans", "Google Sans Text", system-ui, -apple-system, Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
       --bg: #FAF7F2;
@@ -187,18 +184,12 @@
     }
 
     html {
-      font-size: 23px;
-    }
-
-    @media (max-width: 899px) {
-      :root {
-        --font-sans: "Google Sans", "Google Sans Text", system-ui, Roboto, sans-serif;
-      }
+      font-size: 100%;
     }
 
     body {
       font-family: var(--font-sans);
-      font-size: 1rem;
+      font-size: 1.125rem;
       line-height: 1.6;
       color: var(--text);
       background-color: var(--bg);
