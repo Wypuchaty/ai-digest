@@ -226,8 +226,10 @@ def test_audhd_hci_invariants_in_rendered_html() -> None:
     rendered = render_digest_html(artifact)
     css = _extract_style_block(rendered)
 
+    assert "#F4EFE6" in css
     assert "#FAF7F2" in css
     assert "#1F2428" in css
+    assert "--shadow-card:" in css
     assert "data-theme-choice" not in rendered
     assert 'class="theme-panel"' not in rendered
     for removed_theme in ("light-high", "dark-soft", "dark-high"):
@@ -237,8 +239,8 @@ def test_audhd_hci_invariants_in_rendered_html() -> None:
     assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
     assert "prefers-reduced-motion" in css
     assert "line-height: 1.6" in css
-    assert "font-size: 143.75%;" in css
-    assert "font-size: 1rem;" in css
+    assert "font-size: 100%;" in css
+    assert "--fs-body: 1.125rem;" in css
     assert "font-size: 23px;" not in css
     assert "Plus Jakarta Sans" in css
     assert "fonts.googleapis.com" in rendered
@@ -586,7 +588,7 @@ def test_time_travel_navigation_archive_rss_and_pwa(tmp_path: Path) -> None:
 
     manifest = json.loads((tmp_path / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["name"] == "AI Digest"
-    assert manifest["background_color"] == "#FAF7F2"
+    assert manifest["background_color"] == "#F4EFE6"
 
     sw_js = (tmp_path / "sw.js").read_text(encoding="utf-8")
     assert 'url.pathname.endsWith(".xml")' in sw_js
@@ -598,12 +600,14 @@ def test_archive_index_empty_state_audhd(tmp_path: Path) -> None:
     content = index_path.read_text(encoding="utf-8")
     css = _extract_style_block(content)
 
+    assert "#F4EFE6" in css
     assert "#FAF7F2" in css
     assert "#1F2428" in css
+    assert "--shadow-card:" in css
     assert re.search(r"#(?:fff(?:fff)?|000(?:000)?)\b", css, flags=re.IGNORECASE) is None
     assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
-    assert "font-size: 143.75%;" in css
-    assert "font-size: 1rem;" in css
+    assert "font-size: 100%;" in css
+    assert "--fs-body: 1.125rem;" in css
     assert "font-size: 23px;" not in css
     assert "Plus Jakarta Sans" in css
     assert "fonts.googleapis.com" in content
