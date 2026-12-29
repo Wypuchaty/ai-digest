@@ -1,4 +1,4 @@
-var CACHE_NAME = "ai-digest-v4";
+var CACHE_NAME = "ai-digest-v5";
 var PRECACHE_URLS = [
   "./",
   "./index.html",
