@@ -1,38 +1,11 @@
 <!doctype html>
-<html lang="pl" data-theme="light-soft" data-density="full">
+<html lang="pl" data-density="full">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <script>
     (function () {
-      var VALID = ["light-soft", "light-high", "dark-soft", "dark-high"];
-      var META_BG = {
-        "light-soft": "#FAF7F2",
-        "light-high": "#F7F4EE",
-        "dark-soft": "#1A1E22",
-        "dark-high": "#121518"
-      };
-      var theme = "light-soft";
-      try {
-        var stored = localStorage.getItem("aid_theme");
-        if (stored && VALID.indexOf(stored) !== -1) {
-          theme = stored;
-        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          theme = "dark-soft";
-        }
-      } catch (e) {
-        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          theme = "dark-soft";
-        }
-      }
-      var isDark = theme.indexOf("dark") === 0;
-      document.documentElement.dataset.theme = theme;
-      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
-      if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
-      var colorMeta = document.querySelector('meta[name="theme-color"]');
-      if (colorMeta) colorMeta.content = META_BG[theme];
-
       var density = "full";
       try {
         var storedDensity = localStorage.getItem("aid_density");
@@ -55,7 +28,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="(min-width: 900px)">
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --font-sans: "Plus Jakarta Sans", "Google Sans", "Google Sans Text", Inter, system-ui, Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -80,114 +53,6 @@
       --btn-hover: #E5DDCE;
       --btn-active-bg: #36526A;
       --btn-active-text: #FAF7F2;
-    }
-
-    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
-      color-scheme: dark;
-    }
-
-    :root:has(> head > meta[name="color-scheme"][content="light"]) {
-      color-scheme: light;
-    }
-
-    html[data-theme="light-soft"] {
-      color-scheme: light;
-      --bg: #FAF7F2;
-      --surface: #F2EDE4;
-      --surface-soft: #F5F1EA;
-      --surface-elevated: #EAE3D7;
-      --text: #1F2428;
-      --text-secondary: #394047;
-      --text-muted: #555D66;
-      --border: #DDD5C7;
-      --border-strong: #C9BFAE;
-      --accent-slate: #36526A;
-      --accent-slate-bg: #EBF0F4;
-      --accent-teal: #2E5A4C;
-      --accent-teal-bg: #E6F0EC;
-      --accent-amber: #825E1D;
-      --accent-amber-bg: #F4EDE0;
-      --focus: #2D5A7B;
-      --link: #294D6B;
-      --btn-bg: #EFE9DE;
-      --btn-hover: #E5DDCE;
-      --btn-active-bg: #36526A;
-      --btn-active-text: #FAF7F2;
-    }
-
-    html[data-theme="light-high"] {
-      color-scheme: light;
-      --bg: #F7F4EE;
-      --surface: #EDE7DC;
-      --surface-soft: #F1ECE3;
-      --surface-elevated: #E3DBCD;
-      --text: #14181B;
-      --text-secondary: #242A2F;
-      --text-muted: #3A4249;
-      --border: #8B8376;
-      --border-strong: #635D52;
-      --accent-slate: #1E3B54;
-      --accent-slate-bg: #E1E9F0;
-      --accent-teal: #1B4337;
-      --accent-teal-bg: #DCEAE4;
-      --accent-amber: #684910;
-      --accent-amber-bg: #EFE5D0;
-      --focus: #1B3B54;
-      --link: #1D3D59;
-      --btn-bg: #E3DBCD;
-      --btn-hover: #D6CCB9;
-      --btn-active-bg: #1E3B54;
-      --btn-active-text: #F7F4EE;
-    }
-
-    html[data-theme="dark-soft"] {
-      color-scheme: dark;
-      --bg: #1A1E22;
-      --surface: #22282E;
-      --surface-soft: #1F242A;
-      --surface-elevated: #2A3138;
-      --text: #E6E2D8;
-      --text-secondary: #CEC9BE;
-      --text-muted: #ACA79C;
-      --border: #333B44;
-      --border-strong: #46505B;
-      --accent-slate: #8FB2D1;
-      --accent-slate-bg: #222E3A;
-      --accent-teal: #8BC4B0;
-      --accent-teal-bg: #1D302A;
-      --accent-amber: #D4AE6A;
-      --accent-amber-bg: #30291D;
-      --focus: #9CC0DF;
-      --link: #9CC0DF;
-      --btn-bg: #262D34;
-      --btn-hover: #303841;
-      --btn-active-bg: #8FB2D1;
-      --btn-active-text: #1A1E22;
-    }
-
-    html[data-theme="dark-high"] {
-      color-scheme: dark;
-      --bg: #121518;
-      --surface: #1A1F24;
-      --surface-soft: #161A1E;
-      --surface-elevated: #22282F;
-      --text: #F2EFE9;
-      --text-secondary: #DEDAD0;
-      --text-muted: #C2BEB4;
-      --border: #687079;
-      --border-strong: #8B939C;
-      --accent-slate: #A8CBEB;
-      --accent-slate-bg: #1C2936;
-      --accent-teal: #A4DAC6;
-      --accent-teal-bg: #172A24;
-      --accent-amber: #E2BE78;
-      --accent-amber-bg: #2C2416;
-      --focus: #B8D8F5;
-      --link: #B8D8F5;
-      --btn-bg: #22282F;
-      --btn-hover: #2E363F;
-      --btn-active-bg: #A8CBEB;
-      --btn-active-text: #121518;
     }
 
     *,
@@ -384,55 +249,6 @@
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
       border-color: var(--btn-active-bg);
-    }
-
-    /* Compact theme switcher pill */
-    .theme-panel {
-      position: relative;
-    }
-
-    .theme-panel > summary {
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 0.875rem;
-      min-block-size: 44px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-soft);
-      color: var(--text-secondary);
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .theme-panel > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .theme-panel > summary::before {
-      content: "";
-      inline-size: 0.5rem;
-      block-size: 0.5rem;
-      border-inline-end: 2px solid var(--accent-slate);
-      border-block-end: 2px solid var(--accent-slate);
-      transform: rotate(-45deg);
-    }
-
-    .theme-panel[open] > summary::before {
-      transform: rotate(45deg);
-    }
-
-    .theme-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-block-start: 0.625rem;
-      padding: 0.75rem;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -1388,17 +1204,6 @@
       .story-headline {
         font-size: 1.625rem;
       }
-
-      .theme-options {
-        position: absolute;
-        inset-inline-end: 0;
-        inset-block-start: calc(100% + 0.25rem);
-        min-inline-size: 18rem;
-        max-inline-size: calc(100vw - 2rem);
-        z-index: 20;
-        flex-direction: column;
-        margin-block-start: 0;
-      }
     }
 
     @media (min-width: 960px) {
@@ -1413,7 +1218,7 @@
   <a href="#main-content" class="skip-link">Przejdź do treści przeglądu</a>
   <div class="page-shell">
     <header class="masthead">
-      <div class="masthead-topbar"><span class="masthead-date">Wydanie 2026-12-27 • 11:37 UTC</span><div class="masthead-controls"><div class="density-switch" role="group" aria-label="Tryb czytania"><button type="button" data-density-choice="full" aria-pressed="true">Pełne wydanie</button><button type="button" data-density-choice="scan" aria-pressed="false">Szybki skan</button></div><details class="theme-panel"><summary>Wygląd</summary><div class="theme-options" role="group" aria-label="Wybór motywu kontrastu"><button type="button" data-theme-choice="light-soft" aria-pressed="false">Jasny miękki</button><button type="button" data-theme-choice="light-high" aria-pressed="false">Jasny wysoki kontrast</button><button type="button" data-theme-choice="dark-soft" aria-pressed="false">Ciemny miękki</button><button type="button" data-theme-choice="dark-high" aria-pressed="false">Ciemny wysoki kontrast</button></div></details></div></div><h1>AI Digest</h1><p class="masthead-subtitle"><span>Przegląd dnia 2026-12-27</span><span class="meta-dot" aria-hidden="true">•</span><span>Wybrane wątki: 7</span><span class="meta-dot" aria-hidden="true">•</span><span>ok. 11 min czytania</span><span class="meta-dot" aria-hidden="true">•</span><span>ostatnie 168 godzin</span></p><!-- AID_NAV_HEADER_START --><nav class="issue-nav issue-nav--header" aria-label="Wydania — góra"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-26.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-26)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- AID_NAV_HEADER_END -->
+      <div class="masthead-topbar"><span class="masthead-date">Wydanie 2026-12-27 • 11:37 UTC</span><div class="masthead-controls"><div class="density-switch" role="group" aria-label="Tryb czytania"><button type="button" data-density-choice="full" aria-pressed="true">Pełne wydanie</button><button type="button" data-density-choice="scan" aria-pressed="false">Szybki skan</button></div></div></div><h1>AI Digest</h1><p class="masthead-subtitle"><span>Przegląd dnia 2026-12-27</span><span class="meta-dot" aria-hidden="true">•</span><span>Wybrane wątki: 7</span><span class="meta-dot" aria-hidden="true">•</span><span>ok. 11 min czytania</span><span class="meta-dot" aria-hidden="true">•</span><span>ostatnie 168 godzin</span></p><!-- AID_NAV_HEADER_START --><nav class="issue-nav issue-nav--header" aria-label="Wydania — góra"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-26.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-26)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- AID_NAV_HEADER_END -->
     </header>
 
     <main id="main-content" tabindex="-1">
@@ -1429,52 +1234,7 @@
   <script id="digest-markdown" type="application/json">{"story-1": "## Premiera modeli Claude Opus 5.6 oraz Claude Sonnet 5.6 od Anthropic\n\nPoziom: Wydane | Kategoria: Modele | Weryfikacja: Zweryfikowane wieloźródłowo\n\nFirma Anthropic udostępniła nowe modele Claude Opus 5.6 oraz Sonnet 5.6, które zachowują dotychczasowe cenniki i oferują okno kontekstowe o wielkości miliona tokenów przy znacznym spadku kosztu wykonania zadań. Wersja Opus 5.6 zajęła pierwsze miejsce w indeksie Artificial Analysis, jednak premierzie towarzyszą kontrowersje wokół nowych ograniczeń pretreningu oraz rygorystycznych reguł bezpieczeństwa.\n\n**Kontynuacja — co się zmieniło:** Wątek stanowi kontynuację informacji o premierze modeli z 26 grudnia, rozszerzając dane o szczegóły techniczne, koszty, wyniki benchmarków oraz reakcje społeczności.\n\n### W praktyce\nNowe modele obniżają koszty trudnych zadań analitycznych i kodowania przy zachowaniu dawnych stawek tokenowych, lecz zmiany w polityce API oraz brak gwarancji struktur JSON wymagają dostosowania istniejących systemów produkcyjnych.\n\n### Fakty\n- Modele Claude Opus 5.6 oraz Sonnet 5.6 obsługują okno kontekstowe o wielkości 1 miliona tokenów, do 128 tysięcy tokenów wyjściowych oraz oferują pięć poziomów wysiłku rozumowania. ([Latent Space](https://latent.space/p/ainews-claude-opus-sonnet-5-6/))\n- Model Opus 5.6 zajął pierwsze miejsce w indeksie Artificial Analysis z wynikiem 65 punktów, a jego koszty przy dopasowanej inteligencji są kilkukrotnie niższe niż w przypadku poprzedniej generacji. ([Simon Willison's Weblog](https://simonwillison.net/2026/Dec/21/artificial-analysis/))\n- Wraz z nowymi modelami wdrożono obowiązkowe 30-dniowe przechowywanie promptów i odpowiedzi dla Opus 5.6 oraz usunięto gwarancje ścisłego dopasowania wyjścia strukturalnego do schematu JSON w API. ([Latent Space](https://latent.space/p/ainews-claude-opus-sonnet-5-6/))\n\n### Reality check\n- Model Opus 5.6 wykazuje nadmierną ostrożność wobec reguł i filtrów bezpieczeństwa, co zdaniem pracowników Anthropic stanowi istotną barierę dla wewnętrznej produktywności i prowadzi do odrzucania kluczowych zadań badawczych. ([Simon Willison's Weblog](https://simonwillison.net/2026/Dec/26/sholto-douglas/))\n- Nowe ograniczenia polityki API blokują zewnętrzne badania nad pretreningiem modeli językowych, co wywołało krytykę ze strony niezależnych inżynierów i bojkot części społeczności deweloperskiej. ([Simon Willison's Weblog](https://simonwillison.net/2026/Dec/21/claude-5-6/))\n\n### Kluczowe cytaty\n- 5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. ([Simon Willison's Weblog](https://simonwillison.net/2026/Dec/26/sholto-douglas/))\n- Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 ([Simon Willison's Weblog](https://simonwillison.net/2026/Dec/21/artificial-analysis/))\n\n### Jak do tego doszło\n1. 21 grudnia 2026 roku Anthropic oficjalnie udostępniło modele Claude Opus 5.6 oraz Claude Sonnet 5.6 wraz z nowymi restrykcjami dotyczącymi pretreningu.\n2. W dniach następujących po premierze społeczność deweloperska zgłosiła problemy z nadmiernymi odmowami modeli oraz opublikowała alternatywne licencje typu MIT + NO CLAUDE.", "story-2": "## Nowe funkcje i modele w ekosystemie OpenAI GPT-6.3 Astra oraz Daybreak\n\nPoziom: Wydane | Kategoria: Modele | Weryfikacja: Zweryfikowane wieloźródłowo\n\nFirma OpenAI rozbudowała ekosystem o model GPT-6.3 Astra z nowymi funkcjami dla sektora finansowego, a także zaprezentowała model GPT-6.2 Cyber do badań nad cyberbezpieczeństwem. Nowe narzędzia obejmują m.in. trwający dłużej tryb persistent mode dla agentów oraz zoptymalizowane przeszukiwanie dokumentacji finansowej.\n\n**Kontynuacja — co się zmieniło:** Rozwinięto wątek o szczegółowe parametry wydajnościowe modeli GPT-6.3 Astra i GPT-6.2 Cyber oraz praktyczne zastosowania trybu persistent mode.\n\n### W praktyce\nWprowadzenie trybu persistent mode w GPT-6.3 Astra umożliwia długotrwałe, zautomatyzowane wykonywanie złożonych zadań programistycznych i audytów kodu w ramach jednej tury.\n\n### Fakty\n- Model GPT-6.3 Astra osiągnął wynik 50.9% w testach na 56 wewnętrznych zadaniach bankowości inwestycyjnej przy około 70% niższym koszcie na zadanie w porównaniu do Claude Fable 5.2. ([OpenAI News](https://openai.com/index/chatgpt-financial-services-updates))\n- Platforma Hebbia odnotowała, że z modelem GPT-6.3 Astra agenci osiągają poprawne odpowiedzi w o 40% mniejszej liczbie kroków niż we wcześniejszych wersjach. ([OpenAI News](https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra))\n- Model GPT-6.2 Cyber uzyskał arbitralne wykonanie kodu w 82.7% przypadków na platformie ExploitBench Plus, przewyższając modele konkurencyjne. ([OpenAI News](https://openai.com/index/introducing-gpt-6-2-cyber))\n- Nowy tryb persistent mode w GPT-6.3 Astra pozwala pojedynczym zadaniom agenta pracować samodzielnie przez wiele godzin w obrębie jednej ciągłej tury. ([Latent Space](https://latent.space/p/openai-agentic-modes/))\n\n### Reality check\n- Funkcja Skydive wymaga strumieniowania na żywo obrazu pulpitu, co wiąże się z istotnymi ograniczeniami prywatności oraz wysokim zużyciem tokenów. ([Latent Space](https://latent.space/p/openai-agentic-modes/))\n\n### Kluczowe cytaty\n- GPT-6.3 Astra was more decisive and required fewer turns to arrive at the right answers. ([OpenAI News](https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra))\n\n### Jak do tego doszło\n1. Wydano model GPT-6.3 Astra wraz z uaktualnionymi narzędziami dla sektora finansowego.\n2. Zaprezentowano model GPT-6.2 Cyber oraz wyspecjalizowane modele cybernetyczne w ramach platformy Daybreak.\n3. Udostępniono funkcję persistent mode oraz narzędzie Skydive dla przepływów synchronicznych.", "story-3": "## Optymalizacja inferencji i wydajności modeli hybrydowych MoE na układach TPU\n\nPoziom: Wydane | Kategoria: Modele | Weryfikacja: Tylko komunikat producenta — brak niezależnej weryfikacji\n\nGoogle DeepMind oraz Google Developers opublikowały szczegóły techniczne dotyczące skalowania modeli hybrydowych GLM-5.3-Flash na układach Ironwood TPU przy użyciu SGLang-TorchTPU oraz dostrajania modelu Gemma 4 31B z użyciem wzmocnienia RL i frameworka Tunix. Wdrożone optymalizacji kerneli oraz nagród GRPO obniżyły opóźnienia i zużycie tokenów przy jednoczesnym wzroście dokładności.\n\n**Kontynuacja — co się zmieniło:** Wątek stanowi bezpośrednią kontynuację wcześniejszych raportów o optymalizacji modeli GLM i Gemma na układach TPU.\n\n### W praktyce\nWykorzystanie zfuzowanych kerneli na układach TPU oraz precyzyjnie zaprojektowanych nagród w uczeniu ze wzmocnieniem pozwala drastycznie obniżyć koszty generacji i opóźnienia w systemach agentowych.\n\n### Fakty\n- Disaggregated serving modelu GLM-5.3-Flash na Ironwood TPU z układem 1P2D osiąga 45,481 tokenów na sekundę z chipa przy opóźnieniu p90 wynoszącym 71.6 dla zadań kodowania agentowego. ([Google Developers Blog](https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/))\n- Zastosowanie fuzowanego kernela Pallas MoE w pętli pozwala na uzyskanie przyspieszenia od 1.8x do 2.0x w stosunku do standardowego grouped matmul. ([Google Developers Blog](https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/))\n- Dostrojenie RL (GRPO) modelu Gemma 4 31B z użyciem Tunix na Cloud TPU v6e zmniejszyło średnią liczbę tokenów myślenia o 44.4% oraz obniżyło opóźnienie wieloturowe o 26.4%. ([Google Developers Blog](https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/))\n\n### Reality check\n- Większe eksperty przy wyższych ustawieniach EP zużywają zbyt dużo pamięci VMEM, co wymusza automatyczne ograniczanie głębokości pierścienia przez heurystykę runtime. ([Google Developers Blog](https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/))\n- Zastosowanie naiwnej kary za długość w procesie RL prowadziło do sytuacji, w której model handlował dokładnością na rzecz zwięzłości. ([Google Developers Blog](https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/))\n\n### Kluczowe cytaty\n- Across 1-hour steady-state benchmarks on a 1M-context agentic coding workload, disaggregated serving on Ironwood TPU reaches 45,481 tok/s/chip at 71.6 p90 interactivity on 1P2D. ([Google Developers Blog](https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/))\n- Cut mean thinking tokens by 44.4% across both benchmarks, which can lower decode overhead and serving cost. ([Google Developers Blog](https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/))\n\n### Jak do tego doszło\n1. Publikacja technicznych szczegółów serwowania modeli hybrydowych MoE GLM-5.3-Flash na Ironwood TPU.\n2. Wdrożenie metodologii uczenia ze wzmocnieniem RLFT z użyciem Tunix i GRPO dla modelu Gemma 4 na procesorach TPU v6e.", "story-4": "## Architektura agentów, protokół MCP oraz nadzór bezpieczeństwa w czasie rzeczywistym w ekosystemie Google\n\nPoziom: Wydane | Kategoria: Bezpieczeństwo i prawo | Weryfikacja: Tylko komunikat producenta — brak niezależnej weryfikacji\n\nGoogle DeepMind przedstawiło wbudowany system nadzoru bezpieczeństwa dla agentów AI, który inspekcjonuje działania w czasie rzeczywistym i obniża liczbę udanych ataków typu prompt injection. Równolegle Google zaprezentowało platformę łańcucha dostaw opartą na Agent Development Kit oraz protokole Model Context Protocol, a także opisało wzorce samoewoluującej sztucznej inteligencji.\n\n**Kontynuacja — co się zmieniło:** Wątek stanowi kontynuację tematów dotyczących nadzoru nad agentami oraz platform opartych na protokole MCP i zestawie ADK.\n\n### W praktyce\nZastosowanie hybrydowego nadzoru w czasie rzeczywistym oraz zautomatyzowanych pętli ewaluacyjnych pozwala ograniczyć skutki złośliwych instrukcji bez blokowania większości legalnych zadań operacyjnych.\n\n### Fakty\n- Wbudowany agent nadzoru bezpieczeństwa Google DeepMind blokuje zagrożenia automatycznie i obsługuje dziesiątki milionów wewnętrznych akcji programistów Google, a także trafia do aplikacji Gemini i trybu Auto w systemie Google Antigravity. ([Google DeepMind Blog](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/))\n- Wewnętrzna platforma łańcucha dostaw Google wykorzystuje zestaw narzędzi Agent Development Kit, Gemini 4 Hydrogen, BigQuery, Spanner oraz protokół Model Context Protocol do zarządzania danymi z ponad stu źródeł. ([Google Developers Blog](https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/))\n- Wzorzec samoewolucji wykorzystuje oddzielenie agenta wykonawczego od pętli offline, która ocenia warianty kodu i instrukcji w sandboksach Harbor na podstawie deterministycznych weryfikatorów. ([Google Developers Blog](https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/))\n\n### Reality check\n- Żaden pojedynczy mechanizm ochronny nie eliminuje wszystkich ataków, a wzmacnianie zabezpieczeń pozostaje aktywnym obszarem badań. ([Google DeepMind Blog](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/))\n\n### Kluczowe cytaty\n- Our security oversight agent is an active defense that governs what an autonomous agent does before it acts—inspecting real actions across multi-step workflows rather than just checking prompts and outputs. ([Google DeepMind Blog](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/))\n\n### Jak do tego doszło\n1. Google DeepMind udostępniło białą księgę oraz ocenę skuteczności agenta nadzoru bezpieczeństwa.\n2. Google opublikowało wzorce budowy platform łańcucha dostaw z wykorzystaniem ADK i Remote MCP.\n3. Wprowadzono zestaw sześciu wzorców architektonicznych dla systemów samoewoluujących w środowiskach produkcyjnych.", "story-5": "## Ewolucja agenta analitycznego Qubot oraz praktyczne wykorzystanie umiejętności Copilota w GitHubie\n\nPoziom: Wydane | Kategoria: Narzędzia | Weryfikacja: Tylko komunikat producenta — brak niezależnej weryfikacji\n\nGitHub opisał mechanizmy dwóch automatycznych pętli uczenia dla wewnętrznego agenta analitycznego Qubot, które analizują historię zapytań oraz logi sesji, podnosząc dokładność odpowiedzi na trudne pytania o około dwadzieścia punktów procentowych. Przedstawiono również przykłady codziennego wykorzystania niestandardowych umiejętności Copilota opartego na plikach SKILL.md przez pracowników firmy.\n\n**Kontynuacja — co się zmieniło:** GitHub szczegółowo opisuje mechanizmy techniczne stojące za pętlami uczenia agenta Qubot oraz praktyczne schematy tworzenia umiejętności Copilota.\n\n### W praktyce\nAutomatyczne pętle uczenia pozwalają agentom analitycznym lepiej wykorzystywać wcześniejsze wzorce zapytań, a niestandardowe pliki SKILL.md ułatwiają zespołom standaryzację powtarzalnych zadań programistycznych i dokumentacyjnych.\n\n### Fakty\n- Wdrożona nocna automatyzacja filtruje i normalizuje surową historię zapytań z okna retrospektywnego, tworząc przeszukiwalną bibliotekę opisującą intencje analityczne zapytań. ([GitHub Blog — AI & ML](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/))\n- Tygodniowy proces automatyzacji analizuje logi sesji agenta Qubot pod kątem powtarzalnych błędów i otwiera automatyczne żądania pull request z poprawkami instrukcji lub katalogu danych. ([GitHub Blog — AI & ML](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/))\n- Umiejętności agenta Copilot są definiowane za pomocą folderu zawierającego plik SKILL.md, który określa dla modelu zasady działania, instrukcje oraz sposób reagowania na zadania. ([GitHub Blog — AI & ML](https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/))\n\n### Reality check\n- Przetwarzanie pełnej historii zapytań bez filtracji generowałoby zbyt wysokie koszty tokenów, niepotrzebny szum oraz mogłoby dezinformować agenta. ([GitHub Blog — AI & ML](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/))\n\n### Kluczowe cytaty\n- What if your data analytics agent can learn in between requests? ([GitHub Blog — AI & ML](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/))\n- An agent skill is a folder with a SKILL.md file that tells Copilot when and how to do a task. ([GitHub Blog — AI & ML](https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/))\n\n### Jak do tego doszło\n1. Zbudowanie początkowej wersji agenta analitycznego Qubot z opartą na katalogu warstwą kontekstu.\n2. Wdrożenie nocnej automatyzacji filtrującej historię zapytań oraz tygodniowej analizy logów sesji.\n3. Publikacja przykładów wykorzystania dedykowanych umiejętności Copilota opartych na plikach SKILL.md.", "story-6": "## Zaostrzenie przepisów eksportu chipów sztucznej inteligencji przez Kongres USA oraz reakcja Chin\n\nPoziom: Wydane | Kategoria: Bezpieczeństwo i prawo | Weryfikacja: Tylko komentarz lub analiza — brak źródła pierwotnego\n\nKongres USA jednogłośnie przyjął pakiet ustaw dotyczących kontroli eksportu chipów sztucznej inteligencji, co zagraża dotychczasowemu rozejmowi handlowemu z Chinami. Nowe przepisy obejmują między innymi wymóg licencjonowania zaawansowanych układów, instalowanie technologii śledzenia w chipach firm takich jak NVIDIA oraz presję na sojuszników w celu dostosowania polityki eksportowej. W odpowiedzi Chiny mogą wdrożyć zakaz eksportu metali ziem rzadkich, co grozi pogłębieniem kryzysu w łańcuchach dostaw w 2027 roku.\n\n### W praktyce\nFirmy technologiczne zależne od globalnego łańcucha dostaw półprzewodników i metali ziem rzadkich muszą przygotować się na opóźnienia w dostawach podzespołów w 2027 roku oraz restrykcyjne wymogi śledzenia komponentów.\n\n### Fakty\n- Izba Reprezentantów USA przegłosowała pakiet trzech ustaw łączonych wynikiem 331 do 0, wprowadzając jedne z najostrzejszych kontroli eksportowych w historii. ([Ars Technica — AI](https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/))\n- Pakiet zawiera ustawę AI OVERWATCH Act wymaganą do uzyskania licencji na eksport zaawansowanych procesorów AI do Chin oraz Chip Security Act zobowiązujący firmy do montowania technologii śledzenia lokalizacji chipów. ([Ars Technica — AI](https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/))\n- Chiny odpowiadają za 91 procent globalnej produkcji rafinowanych metali ziem rzadkich wykorzystywanych w magnesach w 2024 roku i mogą wstrzymać ich eksport w ramach retanlii. ([Ars Technica — AI](https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/))\n\n### Reality check\n- Eksperci i analityki rynkowe ostrzegają, że zaostrzenie przepisów może doprowadzić do nasilenia kryzysu dostępności chipów w 2027 roku, opóźniając dostawy powszechnych produktów konsumenckich. ([Ars Technica — AI](https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/))\n- Prezydent Donald Trump ostrzegł przed ryzykiem wywołania handlowej wojny na dużą skalę, choć Kongres posiada wystarczające poparcie, aby odrzucić ewentualne weto. ([Ars Technica — AI](https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/))\n\n### Kluczowe cytaty\n- the strongest package of export controls of all time ([Ars Technica — AI](https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/))\n\n### Jak do tego doszło\n1. Prezydent Donald Trump i prezydent Chin Xi Jinping spotkali się cztery razy, utrzymując rozejm handlowy oparty na braku nowych restrykcji technologicznych w zamian za dostawy surowców.\n2. Kongres USA przyjął jednogłośnie połączony pakiet ustaw wprowadzający rygorystyczne kontrole eksportu chipów sztucznej inteligencji.\n3. Władze w Pekinie rozważają zaostrzenie ograniczeń eksportowych na metale ziem rzadkich w odpowiedzi na amerykańskie regulacje.", "story-7": "## Alternatywne podejścia sprzętowe i technologiczne do chłodzenia, obliczeń analogowych oraz modeli hybrydowych\n\nPoziom: Analiza | Kategoria: Badania | Weryfikacja: Tylko komentarz lub analiza — brak źródła pierwotnego\n\nPrzegląd techniczny IEEE Spectrum omawia alternatywne rozwiązania sprzętowe mające na celu radzenie sobie z rosnącym zapotrzebowaniem na energię w centrach danych. Obejmuje to układy analogowe i hybrydowe do obsługi modeli językowych, precyzyjne mikroprzepływowe chłodzenie bezpośrednio na chipie oraz rozwój hybrydowych modeli stanów przestrzennych stanowiących alternatywę dla klasycznych transformerów.\n\n### W praktyce\nWprowadzanie układów hybrydowo-analogowych oraz modeli SSM o liniowej skalowalności może w najbliższych latach istotnie zmniejszyć ograniczenia energetyczne i pamięciowe w infrastrukturze sztucznej inteligencji.\n\n### Fakty\n- W 2027 roku firma Mythic AI planuje wprowadzić urządzenie Vanguard wykonujące obliczenia analogowe, co ma pozwolić na uruchamianie dużych modeli językowych przy ułamku mocy tradycyjnych systemów. ([IEEE Spectrum — AI](https://spectrum.ieee.org/analog-ai-chips))\n- Chłodzenie centrów danych odpowiada za maksymalnie 40 procent całkowitego zużycia energii, a rosnące gęstości mocy procesorów zmuszają inżynierów do wdrażania chłodzenia cieczą bezpośrednio na chipie (D2C). ([IEEE Spectrum — AI](https://spectrum.ieee.org/ai-data-center-microfluidics-cooling))\n- Modele stanów przestrzennych (SSM), takie jak Mamba, utrzymują stałą wielkość pamięci w każdej warstwie, dzięki czemu koszty obliczeniowe przetwarzania sekwencji rosną liniowo, a nie kwadratowo jak w tradycyjnych transformerach. ([IEEE Spectrum — AI](https://spectrum.ieee.org/recurrent-neural-network))\n\n### Reality check\n- Tradycyjne pamięci analogowe charakteryzują się mniejszą dokładnością i są bardziej podatne na wahania napięcia, temperatury oraz błędy produkcyjne, co w przeszłości ograniczało ich zastosowanie do mniejszych modeli na brzegach sieci. ([IEEE Spectrum — AI](https://spectrum.ieee.org/analog-ai-chips))\n- Wczesne modele SSM, takie jak S4 z 2021 roku, traktowały każdy token z równą wagą podczas aktualizacji stanu, co negatywnie wpływało na ich dokładność w zadaniach językowych. ([IEEE Spectrum — AI](https://spectrum.ieee.org/recurrent-neural-network))\n\n### Kluczowe cytaty\n- The industry is at a point right now where power efficiency across the board is the binding constraint ([IEEE Spectrum — AI](https://spectrum.ieee.org/analog-ai-chips))\n- I predict that more and more frontier or near-frontier models will become hybrids ([IEEE Spectrum — AI](https://spectrum.ieee.org/recurrent-neural-network))\n\n### Jak do tego doszło\n1. 2017: Wydanie pracy o transformerach, które wyparły metody rekurencyjne w przetwarzaniu sekwencji danych.\n2. 2021: Stworzenie strukturalnego modelu sekwencji stanów przestrzennych S4 przez grupę badawczą.\n3. 2027: Zapowiadana premiera układu analogowego Vanguard od Mythic AI dedykowanego obciążeniom dużych modeli językowych."}</script>
   <script>
     (function () {
-      var VALID_THEMES = ["light-soft", "light-high", "dark-soft", "dark-high"];
-      var META_BG = {
-        "light-soft": "#FAF7F2",
-        "light-high": "#F7F4EE",
-        "dark-soft": "#1A1E22",
-        "dark-high": "#121518"
-      };
-
-      function applyTheme(theme, persist) {
-        if (VALID_THEMES.indexOf(theme) === -1) return;
-        document.documentElement.dataset.theme = theme;
-        var isDark = theme.indexOf("dark") === 0;
-        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
-        if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
-        var colorMeta = document.querySelector('meta[name="theme-color"]');
-        if (colorMeta) colorMeta.content = META_BG[theme];
-
-        var buttons = document.querySelectorAll("[data-theme-choice]");
-        for (var i = 0; i < buttons.length; i++) {
-          buttons[i].setAttribute(
-            "aria-pressed",
-            buttons[i].getAttribute("data-theme-choice") === theme ? "true" : "false"
-          );
-        }
-
-        if (persist) {
-          try {
-            localStorage.setItem("aid_theme", theme);
-          } catch (e) {}
-        }
-      }
-
-      var initialTheme = document.documentElement.dataset.theme || "light-soft";
-      applyTheme(initialTheme, false);
-
-      var themeButtons = document.querySelectorAll("[data-theme-choice]");
-      for (var i = 0; i < themeButtons.length; i++) {
-        themeButtons[i].addEventListener("click", function () {
-          applyTheme(this.getAttribute("data-theme-choice"), true);
-        });
-      }
-
       window.addEventListener("storage", function (event) {
-        if (event.key === "aid_theme" && event.newValue) {
-          applyTheme(event.newValue, false);
-        }
         if (event.key === "aid_density" && event.newValue) {
           applyDensity(event.newValue, false);
         }
