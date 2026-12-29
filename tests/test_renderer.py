@@ -228,8 +228,10 @@ def test_audhd_hci_invariants_in_rendered_html() -> None:
 
     assert "#FAF7F2" in css
     assert "#1F2428" in css
-    for theme in ("light-soft", "light-high", "dark-soft", "dark-high"):
-        assert f'data-theme="{theme}"' in css
+    assert "data-theme-choice" not in rendered
+    assert 'class="theme-panel"' not in rendered
+    for removed_theme in ("light-high", "dark-soft", "dark-high"):
+        assert removed_theme not in css
 
     assert re.search(r"#(?:fff(?:fff)?|000(?:000)?)\b", css, flags=re.IGNORECASE) is None
     assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
